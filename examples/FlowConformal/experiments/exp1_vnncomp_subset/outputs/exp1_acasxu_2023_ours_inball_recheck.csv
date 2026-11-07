@@ -1,0 +1,2 @@
+benchmark,onnx_file,vnnlib_file,verdict,wall_s,train_s,verify_s,vnncomp_timeout_s,coverage,q,epsilon_total,delta_total,amls_bounded_eps_2_upper,amls_bounded_detected_unsafe,amls_levels_used,cex_x,cex_y,error,timestamp
+acasxu_2023,ACASXU_run2a_2_9_batch_2000.onnx,prop_8.vnnlib,UNKNOWN,51.3,27.4,23.4,116,0.9990,6.8579,0.0152,0.9960,1.4168e-02,True,30,,,,2026-07-27T07:23:34.043991+00:00

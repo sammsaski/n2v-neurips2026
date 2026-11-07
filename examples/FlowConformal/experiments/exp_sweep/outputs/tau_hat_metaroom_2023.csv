@@ -1,0 +1,11 @@
+benchmark,instance,tau_hat_ks,dkw_band,tail_mass_true,tail_mass_flow,n_true_incov,n_flow,q,coverage,wall_s,error
+metaroom_2023,6cnn_tz_35_5_no_custom_OP.onnx+spec_idx_176_eps_0.00001000.vnnlib,0.5077,0.0215,0.00000,0.00000,4000,4000,13.5198,1.0000,107.2,
+metaroom_2023,4cnn_tz_65_10_no_custom_OP.onnx+spec_idx_79_eps_0.00001000.vnnlib,0.9972,0.0215,0.00000,0.00000,4000,4000,0.5250,1.0000,132.8,
+metaroom_2023,6cnn_tz_65_10_no_custom_OP.onnx+spec_idx_196_eps_0.00001000.vnnlib,0.5072,0.0215,0.00000,0.00000,4000,4000,14.6768,1.0000,103.8,
+metaroom_2023,6cnn_ry_30_5_no_custom_OP.onnx+spec_idx_114_eps_0.00000436.vnnlib,0.0520,0.0215,0.00000,0.00000,3999,4000,6.0704,1.0000,105.2,
+metaroom_2023,4cnn_ry_47_7_no_custom_OP.onnx+spec_idx_23_eps_0.00000436.vnnlib,0.8177,0.0215,0.00000,0.00000,4000,4000,0.8474,1.0000,77.4,
+metaroom_2023,6cnn_ry_5_0_no_custom_OP.onnx+spec_idx_130_eps_0.00000436.vnnlib,0.5042,0.0215,0.00000,0.00000,4000,4000,298.3545,1.0000,66.8,
+metaroom_2023,4cnn_ry_65_10_no_custom_OP.onnx+spec_idx_33_eps_0.00000436.vnnlib,0.5517,0.0215,0.00000,0.00000,4000,4000,0.6890,1.0000,112.9,
+metaroom_2023,4cnn_tz_8_1_no_custom_OP.onnx+spec_idx_88_eps_0.00001000.vnnlib,0.9127,0.0215,0.00000,0.00000,4000,4000,0.7453,1.0000,122.5,
+metaroom_2023,6cnn_ry_38_6_no_custom_OP.onnx+spec_idx_118_eps_0.00000436.vnnlib,0.1100,0.0215,0.00000,0.00000,4000,4000,6.8411,1.0000,63.2,
+metaroom_2023,6cnn_ry_49_8_no_custom_OP.onnx+spec_idx_124_eps_0.00000436.vnnlib,0.0620,0.0215,0.00000,0.00000,3994,4000,6.6553,1.0000,69.4,

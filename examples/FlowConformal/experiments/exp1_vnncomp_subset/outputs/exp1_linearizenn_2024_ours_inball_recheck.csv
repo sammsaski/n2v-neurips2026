@@ -1,0 +1,6 @@
+benchmark,onnx_file,vnnlib_file,verdict,wall_s,train_s,verify_s,vnncomp_timeout_s,coverage,q,epsilon_total,delta_total,amls_bounded_eps_2_upper,amls_bounded_detected_unsafe,amls_levels_used,cex_x,cex_y,error,timestamp
+linearizenn_2024,AllInOne_80_30.onnx,prop_80_30_0.vnnlib,UNSAT,77.4,54.5,22.2,900,0.9980,4.7934,0.0010,0.9960,3.1125e-30,False,30,,,,2026-07-27T07:17:19.438558+00:00
+linearizenn_2024,AllInOne_80_30.onnx,prop_80_30_4.vnnlib,UNKNOWN,64.5,50.4,13.4,900,0.9995,9.3406,0.0010,0.9960,2.7689e-08,True,30,,,,2026-07-27T07:18:30.539100+00:00
+linearizenn_2024,AllInOne_80_80.onnx,prop_80_80_3.vnnlib,UNSAT,73.6,50.5,22.3,900,1.0000,10.8064,0.0010,0.9960,3.1125e-30,False,30,,,,2026-07-27T07:19:50.667767+00:00
+linearizenn_2024,AllInOne_120_120.onnx,prop_120_120.vnnlib,UNSAT,73.7,49.8,23.2,900,1.0000,8.7034,0.0010,0.9960,3.1125e-30,False,30,,,,2026-07-27T07:21:10.995186+00:00
+linearizenn_2024,AllInOne_120_120.onnx,prop_120_120_4.vnnlib,UNSAT,78.6,55.0,22.8,900,1.0000,7.4829,0.0010,0.9960,3.1125e-30,False,30,,,,2026-07-27T07:22:36.170609+00:00

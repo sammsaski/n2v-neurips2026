@@ -1,0 +1,5 @@
+benchmark,config,instance,verdict,ground_truth,outcome,wall_s,budget_s,over_budget,coverage,q,error,timestamp
+tllverify_2023,control,tllBench_n=2_N=M=64_m=1_instance_7_3.onnx+property_N=64_3.vnnlib,UNKNOWN,SAT,still_unknown,57.9,600,False,1.0000,3.2234,,2026-07-25T22:17:47.400880+00:00
+tllverify_2023,e4k,tllBench_n=2_N=M=64_m=1_instance_7_3.onnx+property_N=64_3.vnnlib,UNKNOWN,SAT,still_unknown,102.4,600,False,1.0000,3.2593,,2026-07-25T22:18:45.258751+00:00
+tllverify_2023,e4k_nt20k,tllBench_n=2_N=M=64_m=1_instance_7_3.onnx+property_N=64_3.vnnlib,UNKNOWN,SAT,still_unknown,206.2,600,False,1.0000,3.4218,,2026-07-25T22:20:27.644512+00:00
+tllverify_2023,e4k_fals,tllBench_n=2_N=M=64_m=1_instance_7_3.onnx+property_N=64_3.vnnlib,SAT,SAT,converted_correct,1.4,600,False,,,,2026-07-25T22:23:53.832287+00:00

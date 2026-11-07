@@ -1,0 +1,13 @@
+benchmark,config,instance,verdict,ground_truth,outcome,wall_s,budget_s,over_budget,coverage,q,error,timestamp
+acasxu_2023,control,ACASXU_run2a_1_2_batch_2000.onnx+prop_2.vnnlib,UNKNOWN,SAT,still_unknown,73.5,116,False,1.0000,11.2419,,2026-07-27T03:35:19.935791+00:00
+acasxu_2023,control,ACASXU_run2a_1_4_batch_2000.onnx+prop_2.vnnlib,UNKNOWN,SAT,still_unknown,68.2,116,False,1.0000,5.5600,,2026-07-27T03:36:33.470821+00:00
+acasxu_2023,control,ACASXU_run2a_1_5_batch_2000.onnx+prop_2.vnnlib,UNKNOWN,SAT,still_unknown,82.4,116,False,1.0000,9.9407,,2026-07-27T03:37:41.702108+00:00
+acasxu_2023,control,ACASXU_run2a_1_6_batch_2000.onnx+prop_2.vnnlib,UNKNOWN,SAT,still_unknown,54.4,116,False,0.9995,4.6697,,2026-07-27T03:39:04.112588+00:00
+acasxu_2023,control,ACASXU_run2a_2_1_batch_2000.onnx+prop_2.vnnlib,UNKNOWN,SAT,still_unknown,51.3,116,False,0.9995,5.4218,,2026-07-27T03:39:58.468532+00:00
+acasxu_2023,control,ACASXU_run2a_2_2_batch_2000.onnx+prop_2.vnnlib,UNKNOWN,SAT,still_unknown,44.7,116,False,1.0000,8.8926,,2026-07-27T03:40:49.751723+00:00
+acasxu_2023,control,ACASXU_run2a_2_3_batch_2000.onnx+prop_2.vnnlib,UNKNOWN,SAT,still_unknown,54.2,116,False,1.0000,7.7716,,2026-07-27T03:41:34.491283+00:00
+acasxu_2023,control,ACASXU_run2a_2_5_batch_2000.onnx+prop_2.vnnlib,UNKNOWN,SAT,still_unknown,37.7,116,False,1.0000,9.9310,,2026-07-27T03:42:28.673585+00:00
+acasxu_2023,control,ACASXU_run2a_2_6_batch_2000.onnx+prop_2.vnnlib,UNKNOWN,SAT,still_unknown,53.6,116,False,0.9995,7.4889,,2026-07-27T03:43:06.398661+00:00
+acasxu_2023,control,ACASXU_run2a_2_7_batch_2000.onnx+prop_2.vnnlib,UNKNOWN,SAT,still_unknown,52.4,116,False,1.0000,8.9624,,2026-07-27T03:44:00.001650+00:00
+acasxu_2023,control,ACASXU_run2a_2_8_batch_2000.onnx+prop_2.vnnlib,UNKNOWN,SAT,still_unknown,50.3,116,False,1.0000,72.2840,,2026-07-27T03:44:52.439316+00:00
+acasxu_2023,control,ACASXU_run2a_2_9_batch_2000.onnx+prop_2.vnnlib,UNKNOWN,SAT,still_unknown,54.2,116,False,1.0000,18.7903,,2026-07-27T03:45:42.692196+00:00

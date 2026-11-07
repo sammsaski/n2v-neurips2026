@@ -1,0 +1,983 @@
+INFO     06:40:35     [utils.py:148] Note: detected 112 virtual cores but NumExpr set to maximum of 64, check "NUMEXPR_MAX_THREADS" environment variable.
+INFO     06:40:35     [utils.py:151] Note: NumExpr detected 112 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+INFO     06:40:35     [utils.py:164] NumExpr defaulting to 16 threads.
+INFO     06:40:36     [tensor_storage.py:70] Hugepage enabled for branch-and-bound domains.
+Configurations:
+
+general:
+  device: cuda
+  seed: 100
+  conv_mode: patches
+  deterministic: false
+  double_fp: false
+  loss_reduction_func: max
+  sparse_alpha: true
+  sparse_interm: true
+  save_adv_example: false
+  verify_onnxruntime_output: false
+  eval_adv_example: false
+  onnx_adv_example: false
+  show_adv_example: false
+  precompile_jit: false
+  reset_seed_after_precompile: false
+  prepare_only: false
+  complete_verifier: bab
+  enable_incomplete_verification: true
+  csv_name: instances.csv
+  results_file: out.txt
+  root_path: ../../vnncomp2022_benchmarks/benchmarks/vggnet16_2022
+  deterministic_opt: false
+  graph_optimizer: 'Customized("custom_graph_optimizer", "default_optimizer")'
+  buffer_has_batchdim: false
+  save_output: false
+  output_file: out.pkl
+  return_optimized_model: false
+  store_all_specs_on_cpu: false
+  adhoc_tuning: 'Customized("custom_adhoc_tuning", "customized_vggnet16_tuning")'
+model:
+  name: null
+  path: null
+  onnx_path: /isis/home/sasakis/v/tools/n2v-neurips2026/examples/FlowConformal/experiments/exp5_resnet50/outputs/abcrown_probe/resnet50_pixelspace.onnx
+  onnx_path_prefix: ''
+  cache_onnx_conversion: false
+  debug_onnx: false
+  onnx_quirks: null
+  input_shape: null
+  onnx_loader: default_onnx_and_vnnlib_loader
+  onnx_optimization_flags: []
+  onnx_vnnlib_joint_optimization_flags: none
+  check_optimized: false
+  flatten_final_output: false
+  optimize_graph: null
+  with_jacobian: false
+  bound_opts: null
+data:
+  start: 0
+  end: 10000
+  select_instance: null
+  num_outputs: 1000
+  mean: 0.0
+  std: 1.0
+  pkl_path: null
+  dataset: null
+  data_filter_path: null
+  data_idx_file: null
+specification:
+  type: lp
+  robustness_type: verified-acc
+  norm: .inf
+  epsilon: null
+  epsilon_min: 0.0
+  vnnlib_path: /isis/home/sasakis/v/tools/n2v-neurips2026/examples/FlowConformal/experiments/exp5_resnet50/outputs/abcrown_probe/blenheim_eps0.0625_single.vnnlib
+  vnnlib_path_prefix: ''
+  shrink_eps: null
+  rhs_offset: null
+solver:
+  batch_size: 1
+  auto_enlarge_batch_size: true
+  batched_crown_auto_enlarge_max_vram_ratio: 0.9
+  min_batch_size_ratio: 0.1
+  use_float64_in_last_iteration: false
+  early_stop_patience: 10
+  start_save_best: 0.5
+  bound_prop_method: dynamic-forward+backward
+  init_bound_prop_method: same
+  prune_after_crown: true
+  optimize_disjuncts_separately: false
+  build_batch_size: 1000000
+  skip_with_refined_bound: true
+  forward_before_compute_bounds: false
+  crown:
+    batch_size: 16
+    max_crown_size: 1000000000
+    activation_bound_option: adaptive
+    compare_crown_with_ibp: false
+  alpha-crown:
+    alpha: true
+    lr_alpha: 0.1
+    iteration: 100
+    share_alphas: false
+    lr_decay: 0.98
+    full_conv_alpha: true
+    max_coeff_mul: .inf
+    matmul_share_alphas: false
+    disable_optimization: []
+    max_time: 1.0
+    alpha_dtype: float16
+    input_split_alpha_iteration: 5
+    input_split_lr_alpha: 0.05
+  invprop:
+    apply_output_constraints_to: []
+    tighten_input_bounds: false
+    best_of_oc_and_no_oc: false
+    directly_optimize: []
+    oc_lr: 0.1
+    share_gammas: false
+  beta-crown:
+    lr_alpha: 0.01
+    lr_beta: 0.05
+    lr_decay: 0.98
+    optimizer: adam
+    iteration: 50
+    beta: true
+    beta_warmup: true
+    enable_opt_interm_bounds: false
+    all_node_split_LP: false
+  forward:
+    refine: false
+    max_dim: 100
+    reset_threshold: 1.0
+  mip:
+    unstable_neuron_threshold: 0
+    parallel_solvers: null
+    solver_threads: 1
+    refine_neuron_timeout: 15
+    refine_neuron_time_percentage: 0.8
+    early_stop: true
+    adv_warmup: true
+    mip_solver: gurobi
+    skip_unsafe: false
+    topk_filter: 1.0
+    sliding_window: -1
+    extra_constraint: false
+    refine_neuron_timeout_increasement: 0
+    timeout_neuron_percentage: 0.3
+    remaining_timeout_threshold: 1
+    remove_unstable_neurons: false
+    formulation: mip
+    output_cut: false
+bab:
+  max_domains: .inf
+  decision_thresh: 0
+  timeout: 900.0
+  timeout_scale: 1
+  max_iterations: -1
+  override_timeout: null
+  get_upper_bound: false
+  pruning_in_iteration: true
+  pruning_in_iteration_ratio: 0.2
+  sort_targets: false
+  batched_domain_list: true
+  optimized_interm: ''
+  interm_transfer: true
+  recompute_interm: false
+  sort_domain_interval: -1
+  tree_traversal: depth_first
+  hugetensor_allocator: true
+  cut:
+    enabled: false
+    cuts_path: null
+    bab_cut: false
+    lp_cut: false
+    lr: 0.01
+    lr_decay: 1.0
+    iteration: 100
+    bab_iteration: -1
+    early_stop_patience: -1
+    lr_beta: 0.02
+    number_cuts: 50
+    topk_cuts_in_filter: 1000
+    batch_size_primal: 100
+    max_num: 1000000000
+    patches_cut: false
+    cplex_cuts: false
+    cplex_cuts_wait: 0
+    cplex_cuts_revpickup: true
+    cut_reference_bounds: true
+    fix_intermediate_bounds: false
+    manual_cuts: null
+    record_cplex_cut_to: null
+    read_cplex_cut_from: null
+    biccos:
+      enabled: false
+      auto_param: true
+      constraint_strengthening: true
+      drop_ratio: 0.5
+      max_infer_iter: 20
+      max_domain: 10000.0
+      heuristic: neuron_influence_score
+      save_cuts: false
+      multi_tree_branching:
+        enabled: false
+        restore_best_tree: true
+        keep_n_best_domains: 50
+        target_batch_size: 200
+        iterations: 3
+  clip_n_verify:
+    rearrange_constraints: false
+    alpha_crown: false
+    prune: false
+    final_layer: false
+    clip_input_domain:
+      enabled: false
+      clip_type: relaxed
+      clip_neuron_selection_type: ratio
+      clip_neuron_selection_value: -1.0
+      clip_iterations: 1
+      clip_calculate_volume_metrics: false
+    clip_interm_domain:
+      enabled: false
+      with_input: false
+      clip_in_alpha_crown: false
+      topk_objective: 20
+  branching:
+    method: sb
+    candidates: 3
+    reduceop: min
+    enable_intermediate_bound_opt: false
+    branching_input_and_activation: false
+    branching_input_and_activation_order: [input, relu]
+    branching_input_iterations: 30
+    branching_relu_iterations: 50
+    save_visited_domains_to: ''
+    nonlinear_split:
+      method: bbps
+      disable: false
+      branching_point_method: uniform
+      num_branches: 2
+      filter: false
+      filter_beta: false
+      filter_clamp: false
+      filter_batch_size: 10000
+      filter_iterations: 25
+      relu_only: false
+      loose_tanh_threshold: null
+      branching_point:
+        db_path: branching_points.pt
+        num_iterations: 1000
+        batch_size: 1000000
+        range_l: -5.0
+        range_u: 5.0
+        log_interval: 100
+        step_size_1d: 0.01
+        step_size: 0.2
+    input_split:
+      split_hint: null
+      enable: true
+      reorder_bab: false
+      input_dim_threshold: 20
+      adv_check: 0
+      split_partitions: 2
+      sb_margin_weight: 1.0
+      sb_sum: false
+      sb_primary_spec: null
+      bf_backup_thresh: -1
+      bf_rhs_offset: 0
+      bf_iters: 1000000000.0
+      bf_batch_size: 100000
+      bf_zero_crossing_score: false
+      touch_zero_score: 0
+      ibp_enhancement: true
+      compare_with_old_bounds: true
+      update_rhs_with_attack: false
+      sb_coeff_thresh: 0.001
+      sort_index: null
+      sort_descending: true
+      show_progress: false
+      presplit_domains: null
+      skip_getting_worst_domain: false
+  branching_decision_precompute:
+    enable: true
+  attack:
+    enabled: false
+    beam_candidates: 8
+    beam_depth: 7
+    max_dive_fix_ratio: 0.8
+    min_local_free_ratio: 0.2
+    mip_start_iteration: 5
+    mip_timeout: 30.0
+    adv_pool_threshold: null
+    refined_mip_attacker: false
+    refined_batch_size: null
+attack:
+  general_attack: true
+  pgd_order: skip
+  pgd_steps: 100
+  pgd_restarts: 30
+  pgd_batch_size: 100000000
+  pgd_early_stop: true
+  pgd_lr_decay: 0.99
+  pgd_alpha: auto
+  pgd_alpha_scale: false
+  pgd_loss_mode: null
+  pgd_restart_when_stuck: false
+  enable_mip_attack: false
+  adv_saver: default_adv_saver
+  adv_verifier: default_adv_verifier
+  early_stop_condition: default_early_stop_condition
+  adv_example_finalizer: default_adv_example_finalizer
+  pgd_loss: default_pgd_loss
+  cex_path: ./test_cex.txt
+  attack_mode: PGD
+  attack_tolerance: 0.0
+  attack_func: attack_with_general_specs
+  gama_lambda: 10.0
+  gama_decay: 0.9
+  input_split:
+    pgd_steps: 100
+    pgd_restarts: 30
+    pgd_alpha: auto
+  input_split_check_adv:
+    enabled: auto
+    pgd_steps: 5
+    pgd_restarts: 5
+    pgd_alpha: auto
+    max_num_domains: 10
+debug:
+  view_model: false
+  lp_test: null
+  rescale_vnnlib_ptb: null
+  test_optimized_bounds: false
+  test_optimized_bounds_after_n_iterations: 0
+  print_verbose_decisions: false
+  biccos_mip_sanity_check: false
+  sanity_check: 0
+  z_split_enabled: false
+  save_minimal_config: null
+  save_minimal_config_omit_keys: []
+solving:
+  solving_mode: false
+  obj_index: 0
+/isis/home/sasakis/miniconda3/envs/alpha-beta-crown/lib/python3.11/site-packages/onnx2pytorch/convert/layer.py:29: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  layer.weight.data = torch.from_numpy(numpy_helper.to_array(weight))
+/isis/home/sasakis/miniconda3/envs/alpha-beta-crown/lib/python3.11/site-packages/onnx2pytorch/convert/model.py:151: UserWarning: Using experimental implementation that allows 'batch_size > 1'.Batchnorm layers could potentially produce false outputs.
+  warnings.warn(
+
+Experiments at Mon Aug  3 06:40:36 2026 on hyper15
+Internal results will be saved to out.txt.
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 0, vnnlib ID: 0 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Using onnx /isis/home/sasakis/v/tools/n2v-neurips2026/examples/FlowConformal/experiments/exp5_resnet50/outputs/abcrown_probe/resnet50_pixelspace.onnx
+Using vnnlib /isis/home/sasakis/v/tools/n2v-neurips2026/examples/FlowConformal/experiments/exp5_resnet50/outputs/abcrown_probe/blenheim_eps0.0625_single.vnnlib
+150528 inputs and 1000 outputs in vnnlib
+Loading onnx /isis/home/sasakis/v/tools/n2v-neurips2026/examples/FlowConformal/experiments/exp5_resnet50/outputs/abcrown_probe/resnet50_pixelspace.onnx with quirks {}
+Finished onnx model loading in 1.3216 seconds
+Finished vnnlib processing in 0.337300 seconds
+Number of perturbed inputs: 150528
+WARNING: prioritizing attack due to too many perturbed pixels on VGG
+Setting arguments.Config["attack"]["pgd_order"] to "before"
+Setting bound_prop_method to crown
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=6.127636879682541e-05, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[4.89794731]], device='cuda:0')
+Total number of violation:  0
+Processing batch 1/1...
+  0%|          | 0/100 [00:00<?, ?it/s]  1%|          | 1/100 [00:00<00:17,  5.73it/s]  3%|▎         | 3/100 [00:00<00:11,  8.65it/s]  5%|▌         | 5/100 [00:00<00:09, 10.15it/s]  7%|▋         | 7/100 [00:00<00:08, 10.89it/s]  9%|▉         | 9/100 [00:00<00:08, 11.33it/s] 11%|█         | 11/100 [00:01<00:07, 11.63it/s] 13%|█▎        | 13/100 [00:01<00:07, 11.81it/s] 15%|█▌        | 15/100 [00:01<00:07, 11.95it/s] 17%|█▋        | 17/100 [00:01<00:06, 12.02it/s] 19%|█▉        | 19/100 [00:01<00:06, 12.06it/s] 21%|██        | 21/100 [00:01<00:06, 12.12it/s] 23%|██▎       | 23/100 [00:02<00:06, 12.18it/s] 25%|██▌       | 25/100 [00:02<00:06, 12.20it/s] 27%|██▋       | 27/100 [00:02<00:05, 12.20it/s] 29%|██▉       | 29/100 [00:02<00:05, 12.21it/s] 31%|███       | 31/100 [00:02<00:05, 12.22it/s] 33%|███▎      | 33/100 [00:02<00:05, 12.19it/s] 35%|███▌      | 35/100 [00:02<00:05, 12.20it/s] 37%|███▋      | 37/100 [00:03<00:05, 12.20it/s] 39%|███▉      | 39/100 [00:03<00:04, 12.20it/s] 41%|████      | 41/100 [00:03<00:04, 12.21it/s] 43%|████▎     | 43/100 [00:03<00:04, 12.21it/s] 45%|████▌     | 45/100 [00:03<00:04, 12.21it/s] 47%|████▋     | 47/100 [00:03<00:04, 12.21it/s] 49%|████▉     | 49/100 [00:04<00:04, 12.23it/s] 51%|█████     | 51/100 [00:04<00:04, 12.14it/s] 53%|█████▎    | 53/100 [00:04<00:03, 12.13it/s] 55%|█████▌    | 55/100 [00:04<00:03, 12.15it/s] 57%|█████▋    | 57/100 [00:04<00:03, 12.16it/s] 59%|█████▉    | 59/100 [00:04<00:03, 12.18it/s] 61%|██████    | 61/100 [00:05<00:03, 12.19it/s] 63%|██████▎   | 63/100 [00:05<00:03, 12.20it/s] 65%|██████▌   | 65/100 [00:05<00:02, 12.21it/s] 67%|██████▋   | 67/100 [00:05<00:02, 12.22it/s] 69%|██████▉   | 69/100 [00:05<00:02, 12.21it/s] 71%|███████   | 71/100 [00:05<00:02, 12.21it/s] 73%|███████▎  | 73/100 [00:06<00:02, 12.19it/s] 75%|███████▌  | 75/100 [00:06<00:02, 12.19it/s] 77%|███████▋  | 77/100 [00:06<00:01, 12.19it/s] 79%|███████▉  | 79/100 [00:06<00:01, 12.19it/s] 81%|████████  | 81/100 [00:06<00:01, 12.20it/s] 83%|████████▎ | 83/100 [00:06<00:01, 12.21it/s] 85%|████████▌ | 85/100 [00:07<00:01, 12.21it/s] 87%|████████▋ | 87/100 [00:07<00:01, 12.22it/s] 89%|████████▉ | 89/100 [00:07<00:00, 12.20it/s] 91%|█████████ | 91/100 [00:07<00:00, 12.19it/s] 93%|█████████▎| 93/100 [00:07<00:00, 12.18it/s] 95%|█████████▌| 95/100 [00:07<00:00, 12.19it/s] 97%|█████████▋| 97/100 [00:08<00:00, 12.19it/s] 99%|█████████▉| 99/100 [00:08<00:00, 12.19it/s]100%|██████████| 100/100 [00:08<00:00, 12.02it/s]
+/isis/home/sasakis/miniconda3/envs/alpha-beta-crown/lib/python3.11/site-packages/onnx2pytorch/operations/gather.py:14: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if indices.numel() == 1 and indices == -1:
+/isis/home/sasakis/miniconda3/envs/alpha-beta-crown/lib/python3.11/site-packages/onnx2pytorch/operations/unsqueeze.py:17: TracerWarning: Iterating over a tensor might cause the trace to be incorrect. Passing a tensor of different shape won't change the number of iterations executed (and might lead to errors or silently give incorrect results).
+  dims = torch.Size(axes)
+/isis/home/sasakis/miniconda3/envs/alpha-beta-crown/lib/python3.11/site-packages/onnx2pytorch/operations/unsqueeze.py:17: TracerWarning: Using len to get tensor shape might cause the trace to be incorrect. Recommended usage would be tensor.shape[0]. Passing a tensor of different shape might lead to errors or silently give incorrect results.
+  dims = torch.Size(axes)
+/isis/home/sasakis/miniconda3/envs/alpha-beta-crown/lib/python3.11/site-packages/onnx2pytorch/operations/reshape.py:36: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if shape[0] == 1 and len(shape) in [2, 3, 4, 5] and self.quirks.get("fix_batch_size") is True:
+/isis/home/sasakis/miniconda3/envs/alpha-beta-crown/lib/python3.11/site-packages/onnx2pytorch/operations/reshape.py:36: TracerWarning: Using len to get tensor shape might cause the trace to be incorrect. Recommended usage would be tensor.shape[0]. Passing a tensor of different shape might lead to errors or silently give incorrect results.
+  if shape[0] == 1 and len(shape) in [2, 3, 4, 5] and self.quirks.get("fix_batch_size") is True:
+/isis/home/sasakis/miniconda3/envs/alpha-beta-crown/lib/python3.11/site-packages/onnx2pytorch/operations/reshape.py:54: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  if (torch.prod(torch.tensor(input.shape)) != torch.prod(shape) and len(input.size()) == len(shape) + 1
+/isis/home/sasakis/miniconda3/envs/alpha-beta-crown/lib/python3.11/site-packages/onnx2pytorch/operations/reshape.py:58: TracerWarning: Iterating over a tensor might cause the trace to be incorrect. Passing a tensor of different shape won't change the number of iterations executed (and might lead to errors or silently give incorrect results).
+  shape = [x if x != 0 else input.size(i) for i, x in enumerate(shape)]
+/isis/home/sasakis/miniconda3/envs/alpha-beta-crown/lib/python3.11/site-packages/onnx2pytorch/utils.py:21: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  return value.ndim == 0 or value.shape == torch.Size([1])
+/isis/home/sasakis/miniconda3/envs/alpha-beta-crown/lib/python3.11/site-packages/onnx2pytorch/operations/add.py:34: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  elif all(x == 1 for x in input[0].shape):
+/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/operators/leaf.py:93: UserWarning: The "has_batchdim" option for BoundBuffers is deprecated. It may be removed from the next release.
+  warnings.warn('The "has_batchdim" option for BoundBuffers is deprecated.'
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[3.77225304]], device='cuda:0')
+Total number of violation:  0
+Attack finished in 8.5322 seconds.
+PGD attack failed
+verified_status unknown
+verified_success False
+Model: BoundedModule(
+  (/0): BoundInput(name=/0, inputs=[], perturbed=True)
+  (/1): BoundBuffers(name=/1, inputs=[], perturbed=False)
+  (/2): BoundBuffers(name=/2, inputs=[], perturbed=False)
+  (/111): BoundBuffers(name=/111, inputs=[], perturbed=False)
+  (/axes): BoundBuffers(name=/axes, inputs=[], perturbed=False)
+  (/113): BoundBuffers(name=/113, inputs=[], perturbed=False)
+  (/114): BoundBuffers(name=/114, inputs=[], perturbed=False)
+  (/115): BoundBuffers(name=/115, inputs=[], perturbed=False)
+  (/116): BoundParams(name=/116, inputs=[], perturbed=False)
+  (/117): BoundParams(name=/117, inputs=[], perturbed=False)
+  (/118): BoundParams(name=/118, inputs=[], perturbed=False)
+  (/119): BoundParams(name=/119, inputs=[], perturbed=False)
+  (/120): BoundParams(name=/120, inputs=[], perturbed=False)
+  (/121): BoundParams(name=/121, inputs=[], perturbed=False)
+  (/122): BoundParams(name=/122, inputs=[], perturbed=False)
+  (/123): BoundParams(name=/123, inputs=[], perturbed=False)
+  (/124): BoundParams(name=/124, inputs=[], perturbed=False)
+  (/125): BoundParams(name=/125, inputs=[], perturbed=False)
+  (/126): BoundParams(name=/126, inputs=[], perturbed=False)
+  (/127): BoundParams(name=/127, inputs=[], perturbed=False)
+  (/128): BoundParams(name=/128, inputs=[], perturbed=False)
+  (/129): BoundParams(name=/129, inputs=[], perturbed=False)
+  (/130): BoundParams(name=/130, inputs=[], perturbed=False)
+  (/131): BoundParams(name=/131, inputs=[], perturbed=False)
+  (/132): BoundParams(name=/132, inputs=[], perturbed=False)
+  (/133): BoundParams(name=/133, inputs=[], perturbed=False)
+  (/134): BoundParams(name=/134, inputs=[], perturbed=False)
+  (/135): BoundParams(name=/135, inputs=[], perturbed=False)
+  (/136): BoundParams(name=/136, inputs=[], perturbed=False)
+  (/137): BoundParams(name=/137, inputs=[], perturbed=False)
+  (/138): BoundParams(name=/138, inputs=[], perturbed=False)
+  (/139): BoundParams(name=/139, inputs=[], perturbed=False)
+  (/140): BoundParams(name=/140, inputs=[], perturbed=False)
+  (/141): BoundParams(name=/141, inputs=[], perturbed=False)
+  (/142): BoundParams(name=/142, inputs=[], perturbed=False)
+  (/143): BoundParams(name=/143, inputs=[], perturbed=False)
+  (/144): BoundParams(name=/144, inputs=[], perturbed=False)
+  (/145): BoundParams(name=/145, inputs=[], perturbed=False)
+  (/146): BoundParams(name=/146, inputs=[], perturbed=False)
+  (/147): BoundParams(name=/147, inputs=[], perturbed=False)
+  (/148): BoundParams(name=/148, inputs=[], perturbed=False)
+  (/149): BoundParams(name=/149, inputs=[], perturbed=False)
+  (/150): BoundParams(name=/150, inputs=[], perturbed=False)
+  (/151): BoundParams(name=/151, inputs=[], perturbed=False)
+  (/152): BoundParams(name=/152, inputs=[], perturbed=False)
+  (/153): BoundParams(name=/153, inputs=[], perturbed=False)
+  (/154): BoundParams(name=/154, inputs=[], perturbed=False)
+  (/155): BoundParams(name=/155, inputs=[], perturbed=False)
+  (/156): BoundParams(name=/156, inputs=[], perturbed=False)
+  (/157): BoundParams(name=/157, inputs=[], perturbed=False)
+  (/158): BoundParams(name=/158, inputs=[], perturbed=False)
+  (/159): BoundParams(name=/159, inputs=[], perturbed=False)
+  (/160): BoundParams(name=/160, inputs=[], perturbed=False)
+  (/161): BoundParams(name=/161, inputs=[], perturbed=False)
+  (/162): BoundParams(name=/162, inputs=[], perturbed=False)
+  (/163): BoundParams(name=/163, inputs=[], perturbed=False)
+  (/164): BoundParams(name=/164, inputs=[], perturbed=False)
+  (/165): BoundParams(name=/165, inputs=[], perturbed=False)
+  (/166): BoundParams(name=/166, inputs=[], perturbed=False)
+  (/167): BoundParams(name=/167, inputs=[], perturbed=False)
+  (/168): BoundParams(name=/168, inputs=[], perturbed=False)
+  (/169): BoundParams(name=/169, inputs=[], perturbed=False)
+  (/170): BoundParams(name=/170, inputs=[], perturbed=False)
+  (/171): BoundParams(name=/171, inputs=[], perturbed=False)
+  (/172): BoundParams(name=/172, inputs=[], perturbed=False)
+  (/173): BoundParams(name=/173, inputs=[], perturbed=False)
+  (/174): BoundParams(name=/174, inputs=[], perturbed=False)
+  (/175): BoundParams(name=/175, inputs=[], perturbed=False)
+  (/176): BoundParams(name=/176, inputs=[], perturbed=False)
+  (/177): BoundParams(name=/177, inputs=[], perturbed=False)
+  (/178): BoundParams(name=/178, inputs=[], perturbed=False)
+  (/179): BoundParams(name=/179, inputs=[], perturbed=False)
+  (/180): BoundParams(name=/180, inputs=[], perturbed=False)
+  (/181): BoundParams(name=/181, inputs=[], perturbed=False)
+  (/182): BoundParams(name=/182, inputs=[], perturbed=False)
+  (/183): BoundParams(name=/183, inputs=[], perturbed=False)
+  (/184): BoundParams(name=/184, inputs=[], perturbed=False)
+  (/185): BoundParams(name=/185, inputs=[], perturbed=False)
+  (/186): BoundParams(name=/186, inputs=[], perturbed=False)
+  (/187): BoundParams(name=/187, inputs=[], perturbed=False)
+  (/188): BoundParams(name=/188, inputs=[], perturbed=False)
+  (/189): BoundParams(name=/189, inputs=[], perturbed=False)
+  (/190): BoundParams(name=/190, inputs=[], perturbed=False)
+  (/191): BoundParams(name=/191, inputs=[], perturbed=False)
+  (/192): BoundParams(name=/192, inputs=[], perturbed=False)
+  (/193): BoundParams(name=/193, inputs=[], perturbed=False)
+  (/194): BoundParams(name=/194, inputs=[], perturbed=False)
+  (/195): BoundParams(name=/195, inputs=[], perturbed=False)
+  (/196): BoundParams(name=/196, inputs=[], perturbed=False)
+  (/197): BoundParams(name=/197, inputs=[], perturbed=False)
+  (/198): BoundParams(name=/198, inputs=[], perturbed=False)
+  (/199): BoundParams(name=/199, inputs=[], perturbed=False)
+  (/200): BoundParams(name=/200, inputs=[], perturbed=False)
+  (/201): BoundParams(name=/201, inputs=[], perturbed=False)
+  (/202): BoundParams(name=/202, inputs=[], perturbed=False)
+  (/203): BoundParams(name=/203, inputs=[], perturbed=False)
+  (/204): BoundParams(name=/204, inputs=[], perturbed=False)
+  (/205): BoundParams(name=/205, inputs=[], perturbed=False)
+  (/206): BoundParams(name=/206, inputs=[], perturbed=False)
+  (/207): BoundParams(name=/207, inputs=[], perturbed=False)
+  (/208): BoundParams(name=/208, inputs=[], perturbed=False)
+  (/209): BoundParams(name=/209, inputs=[], perturbed=False)
+  (/210): BoundParams(name=/210, inputs=[], perturbed=False)
+  (/211): BoundParams(name=/211, inputs=[], perturbed=False)
+  (/212): BoundParams(name=/212, inputs=[], perturbed=False)
+  (/213): BoundParams(name=/213, inputs=[], perturbed=False)
+  (/214): BoundParams(name=/214, inputs=[], perturbed=False)
+  (/215): BoundParams(name=/215, inputs=[], perturbed=False)
+  (/216): BoundParams(name=/216, inputs=[], perturbed=False)
+  (/217): BoundParams(name=/217, inputs=[], perturbed=False)
+  (/218): BoundParams(name=/218, inputs=[], perturbed=False)
+  (/219): BoundParams(name=/219, inputs=[], perturbed=False)
+  (/220): BoundParams(name=/220, inputs=[], perturbed=False)
+  (/221): BoundParams(name=/221, inputs=[], perturbed=False)
+  (/222): BoundParams(name=/222, inputs=[], perturbed=False)
+  (/223): BoundParams(name=/223, inputs=[], perturbed=False)
+  (/224): BoundShape(name=/224, inputs=[/0], perturbed=False)
+  (/225): BoundCast(name=/225, inputs=[/224], perturbed=False)
+  (/226): BoundCast(name=/226, inputs=[/111], perturbed=False)
+  (/227): BoundConstant(name=/227, value=tensor([1], device='cuda:0'))
+  (/228): BoundReshape(name=/228, inputs=[/226, /227], perturbed=False)
+  (/229): BoundGather(name=/229, inputs=[/225, /228], perturbed=False)
+  (/230): BoundConstant(name=/230, value=tensor([0], device='cuda:0'))
+  (/231): BoundSqueeze(name=/231, inputs=[/229, /230], perturbed=False)
+  (/232): BoundConstant(name=/232, value=tensor([1], device='cuda:0'))
+  (/233): BoundSplit(name=/233, inputs=[/axes, /232], perturbed=False)
+  (/234): BoundConstant(name=/234, value=tensor([0], device='cuda:0'))
+  (/235): BoundSqueeze(name=/235, inputs=[/233, /234], perturbed=False)
+  (/236): BoundUnsqueeze(name=/236, inputs=[/231, /235], perturbed=False)
+  (/shape): BoundConcat(name=/shape, inputs=[/236, /113, /114, /115], perturbed=False)
+  (/238): BoundConstant(name=/238, inputs=[], perturbed=False)
+  (/239): BoundSplit(name=/239, inputs=[/shape, /238], perturbed=False)
+  (/240): BoundSplit(name=/240, inputs=[/shape, /238], perturbed=False)
+  (/241): BoundSplit(name=/241, inputs=[/shape, /238], perturbed=False)
+  (/242): BoundSplit(name=/242, inputs=[/shape, /238], perturbed=False)
+  (/243): BoundConstant(name=/243, value=tensor([0], device='cuda:0'))
+  (/244): BoundSqueeze(name=/244, inputs=[/239, /243], perturbed=False)
+  (/245): BoundConstant(name=/245, value=tensor([0], device='cuda:0'))
+  (/246): BoundSqueeze(name=/246, inputs=[/240, /245], perturbed=False)
+  (/247): BoundConstant(name=/247, value=tensor([0], device='cuda:0'))
+  (/248): BoundSqueeze(name=/248, inputs=[/241, /247], perturbed=False)
+  (/249): BoundConstant(name=/249, value=tensor([0], device='cuda:0'))
+  (/250): BoundSqueeze(name=/250, inputs=[/242, /249], perturbed=False)
+  (/251): BoundConstant(name=/251, value=tensor([0], device='cuda:0'))
+  (/252): BoundUnsqueeze(name=/252, inputs=[/244, /251], perturbed=False)
+  (/253): BoundConstant(name=/253, value=tensor([0], device='cuda:0'))
+  (/254): BoundUnsqueeze(name=/254, inputs=[/246, /253], perturbed=False)
+  (/255): BoundConstant(name=/255, value=tensor([0], device='cuda:0'))
+  (/256): BoundUnsqueeze(name=/256, inputs=[/248, /255], perturbed=False)
+  (/257): BoundConstant(name=/257, value=tensor([0], device='cuda:0'))
+  (/258): BoundUnsqueeze(name=/258, inputs=[/250, /257], perturbed=False)
+  (/259): BoundConcat(name=/259, inputs=[/252, /254, /256, /258], perturbed=False)
+  (/260): BoundReshape(name=/260, inputs=[/0, /259], perturbed=True)
+  (/261): BoundSub(name=/261, inputs=[/260, /1], perturbed=True)
+  (/input-3): BoundConv(name=/input-3, inputs=[/input/mul, /116, /117], perturbed=True)
+  (/264): BoundRelu(name=/264, inputs=[/input-3], perturbed=True)
+  (/input-7): BoundMaxPool(name=/input-7, inputs=[/264], perturbed=True)
+  (/input-11): BoundConv(name=/input-11, inputs=[/input-7, /118, /119], perturbed=True)
+  (/input-15): BoundRelu(name=/input-15, inputs=[/input-11], perturbed=True)
+  (/input-19): BoundConv(name=/input-19, inputs=[/input-15, /120, /121], perturbed=True)
+  (/input-23): BoundRelu(name=/input-23, inputs=[/input-19], perturbed=True)
+  (/270): BoundConv(name=/270, inputs=[/input-23, /122, /123], perturbed=True)
+  (/271): BoundConv(name=/271, inputs=[/input-7, /124, /125], perturbed=True)
+  (/272): BoundAdd(name=/272, inputs=[/270, /271], perturbed=True)
+  (/input-27): BoundRelu(name=/input-27, inputs=[/272], perturbed=True)
+  (/input-31): BoundConv(name=/input-31, inputs=[/input-27, /126, /127], perturbed=True)
+  (/input-35): BoundRelu(name=/input-35, inputs=[/input-31], perturbed=True)
+  (/input-39): BoundConv(name=/input-39, inputs=[/input-35, /128, /129], perturbed=True)
+  (/input-43): BoundRelu(name=/input-43, inputs=[/input-39], perturbed=True)
+  (/278): BoundConv(name=/278, inputs=[/input-43, /130, /131], perturbed=True)
+  (/279): BoundAdd(name=/279, inputs=[/278, /input-27], perturbed=True)
+  (/input-47): BoundRelu(name=/input-47, inputs=[/279], perturbed=True)
+  (/input-51): BoundConv(name=/input-51, inputs=[/input-47, /132, /133], perturbed=True)
+  (/input-55): BoundRelu(name=/input-55, inputs=[/input-51], perturbed=True)
+  (/input-59): BoundConv(name=/input-59, inputs=[/input-55, /134, /135], perturbed=True)
+  (/input-63): BoundRelu(name=/input-63, inputs=[/input-59], perturbed=True)
+  (/285): BoundConv(name=/285, inputs=[/input-63, /136, /137], perturbed=True)
+  (/286): BoundAdd(name=/286, inputs=[/285, /input-47], perturbed=True)
+  (/input-67): BoundRelu(name=/input-67, inputs=[/286], perturbed=True)
+  (/input-71): BoundConv(name=/input-71, inputs=[/input-67, /138, /139], perturbed=True)
+  (/input-75): BoundRelu(name=/input-75, inputs=[/input-71], perturbed=True)
+  (/input-79): BoundConv(name=/input-79, inputs=[/input-75, /140, /141], perturbed=True)
+  (/input-83): BoundRelu(name=/input-83, inputs=[/input-79], perturbed=True)
+  (/292): BoundConv(name=/292, inputs=[/input-83, /142, /143], perturbed=True)
+  (/293): BoundConv(name=/293, inputs=[/input-67, /144, /145], perturbed=True)
+  (/294): BoundAdd(name=/294, inputs=[/292, /293], perturbed=True)
+  (/input-87): BoundRelu(name=/input-87, inputs=[/294], perturbed=True)
+  (/input-91): BoundConv(name=/input-91, inputs=[/input-87, /146, /147], perturbed=True)
+  (/input-95): BoundRelu(name=/input-95, inputs=[/input-91], perturbed=True)
+  (/input-99): BoundConv(name=/input-99, inputs=[/input-95, /148, /149], perturbed=True)
+  (/input-103): BoundRelu(name=/input-103, inputs=[/input-99], perturbed=True)
+  (/300): BoundConv(name=/300, inputs=[/input-103, /150, /151], perturbed=True)
+  (/301): BoundAdd(name=/301, inputs=[/300, /input-87], perturbed=True)
+  (/input-107): BoundRelu(name=/input-107, inputs=[/301], perturbed=True)
+  (/input-111): BoundConv(name=/input-111, inputs=[/input-107, /152, /153], perturbed=True)
+  (/input-115): BoundRelu(name=/input-115, inputs=[/input-111], perturbed=True)
+  (/input-119): BoundConv(name=/input-119, inputs=[/input-115, /154, /155], perturbed=True)
+  (/input-123): BoundRelu(name=/input-123, inputs=[/input-119], perturbed=True)
+  (/307): BoundConv(name=/307, inputs=[/input-123, /156, /157], perturbed=True)
+  (/308): BoundAdd(name=/308, inputs=[/307, /input-107], perturbed=True)
+  (/input-127): BoundRelu(name=/input-127, inputs=[/308], perturbed=True)
+  (/input-131): BoundConv(name=/input-131, inputs=[/input-127, /158, /159], perturbed=True)
+  (/input-135): BoundRelu(name=/input-135, inputs=[/input-131], perturbed=True)
+  (/input-139): BoundConv(name=/input-139, inputs=[/input-135, /160, /161], perturbed=True)
+  (/input-143): BoundRelu(name=/input-143, inputs=[/input-139], perturbed=True)
+  (/314): BoundConv(name=/314, inputs=[/input-143, /162, /163], perturbed=True)
+  (/315): BoundAdd(name=/315, inputs=[/314, /input-127], perturbed=True)
+  (/input-147): BoundRelu(name=/input-147, inputs=[/315], perturbed=True)
+  (/input-151): BoundConv(name=/input-151, inputs=[/input-147, /164, /165], perturbed=True)
+  (/input-155): BoundRelu(name=/input-155, inputs=[/input-151], perturbed=True)
+  (/input-159): BoundConv(name=/input-159, inputs=[/input-155, /166, /167], perturbed=True)
+  (/input-163): BoundRelu(name=/input-163, inputs=[/input-159], perturbed=True)
+  (/321): BoundConv(name=/321, inputs=[/input-163, /168, /169], perturbed=True)
+  (/322): BoundConv(name=/322, inputs=[/input-147, /170, /171], perturbed=True)
+  (/323): BoundAdd(name=/323, inputs=[/321, /322], perturbed=True)
+  (/input-167): BoundRelu(name=/input-167, inputs=[/323], perturbed=True)
+  (/input-171): BoundConv(name=/input-171, inputs=[/input-167, /172, /173], perturbed=True)
+  (/input-175): BoundRelu(name=/input-175, inputs=[/input-171], perturbed=True)
+  (/input-179): BoundConv(name=/input-179, inputs=[/input-175, /174, /175], perturbed=True)
+  (/input-183): BoundRelu(name=/input-183, inputs=[/input-179], perturbed=True)
+  (/329): BoundConv(name=/329, inputs=[/input-183, /176, /177], perturbed=True)
+  (/330): BoundAdd(name=/330, inputs=[/329, /input-167], perturbed=True)
+  (/input-187): BoundRelu(name=/input-187, inputs=[/330], perturbed=True)
+  (/input-191): BoundConv(name=/input-191, inputs=[/input-187, /178, /179], perturbed=True)
+  (/input-195): BoundRelu(name=/input-195, inputs=[/input-191], perturbed=True)
+  (/input-199): BoundConv(name=/input-199, inputs=[/input-195, /180, /181], perturbed=True)
+  (/input-203): BoundRelu(name=/input-203, inputs=[/input-199], perturbed=True)
+  (/336): BoundConv(name=/336, inputs=[/input-203, /182, /183], perturbed=True)
+  (/337): BoundAdd(name=/337, inputs=[/336, /input-187], perturbed=True)
+  (/input-207): BoundRelu(name=/input-207, inputs=[/337], perturbed=True)
+  (/input-211): BoundConv(name=/input-211, inputs=[/input-207, /184, /185], perturbed=True)
+  (/input-215): BoundRelu(name=/input-215, inputs=[/input-211], perturbed=True)
+  (/input-219): BoundConv(name=/input-219, inputs=[/input-215, /186, /187], perturbed=True)
+  (/input-223): BoundRelu(name=/input-223, inputs=[/input-219], perturbed=True)
+  (/343): BoundConv(name=/343, inputs=[/input-223, /188, /189], perturbed=True)
+  (/344): BoundAdd(name=/344, inputs=[/343, /input-207], perturbed=True)
+  (/input-227): BoundRelu(name=/input-227, inputs=[/344], perturbed=True)
+  (/input-231): BoundConv(name=/input-231, inputs=[/input-227, /190, /191], perturbed=True)
+  (/input-235): BoundRelu(name=/input-235, inputs=[/input-231], perturbed=True)
+  (/input-239): BoundConv(name=/input-239, inputs=[/input-235, /192, /193], perturbed=True)
+  (/input-243): BoundRelu(name=/input-243, inputs=[/input-239], perturbed=True)
+  (/350): BoundConv(name=/350, inputs=[/input-243, /194, /195], perturbed=True)
+  (/351): BoundAdd(name=/351, inputs=[/350, /input-227], perturbed=True)
+  (/input-247): BoundRelu(name=/input-247, inputs=[/351], perturbed=True)
+  (/input-251): BoundConv(name=/input-251, inputs=[/input-247, /196, /197], perturbed=True)
+  (/input-255): BoundRelu(name=/input-255, inputs=[/input-251], perturbed=True)
+  (/input-259): BoundConv(name=/input-259, inputs=[/input-255, /198, /199], perturbed=True)
+  (/input-263): BoundRelu(name=/input-263, inputs=[/input-259], perturbed=True)
+  (/357): BoundConv(name=/357, inputs=[/input-263, /200, /201], perturbed=True)
+  (/358): BoundAdd(name=/358, inputs=[/357, /input-247], perturbed=True)
+  (/input-267): BoundRelu(name=/input-267, inputs=[/358], perturbed=True)
+  (/input-271): BoundConv(name=/input-271, inputs=[/input-267, /202, /203], perturbed=True)
+  (/input-275): BoundRelu(name=/input-275, inputs=[/input-271], perturbed=True)
+  (/input-279): BoundConv(name=/input-279, inputs=[/input-275, /204, /205], perturbed=True)
+  (/input-283): BoundRelu(name=/input-283, inputs=[/input-279], perturbed=True)
+  (/364): BoundConv(name=/364, inputs=[/input-283, /206, /207], perturbed=True)
+  (/365): BoundConv(name=/365, inputs=[/input-267, /208, /209], perturbed=True)
+  (/366): BoundAdd(name=/366, inputs=[/364, /365], perturbed=True)
+  (/input-287): BoundRelu(name=/input-287, inputs=[/366], perturbed=True)
+  (/input-291): BoundConv(name=/input-291, inputs=[/input-287, /210, /211], perturbed=True)
+  (/input-295): BoundRelu(name=/input-295, inputs=[/input-291], perturbed=True)
+  (/input-299): BoundConv(name=/input-299, inputs=[/input-295, /212, /213], perturbed=True)
+  (/input-303): BoundRelu(name=/input-303, inputs=[/input-299], perturbed=True)
+  (/372): BoundConv(name=/372, inputs=[/input-303, /214, /215], perturbed=True)
+  (/373): BoundAdd(name=/373, inputs=[/372, /input-287], perturbed=True)
+  (/input-307): BoundRelu(name=/input-307, inputs=[/373], perturbed=True)
+  (/input-311): BoundConv(name=/input-311, inputs=[/input-307, /216, /217], perturbed=True)
+  (/input-315): BoundRelu(name=/input-315, inputs=[/input-311], perturbed=True)
+  (/input-319): BoundConv(name=/input-319, inputs=[/input-315, /218, /219], perturbed=True)
+  (/input-323): BoundRelu(name=/input-323, inputs=[/input-319], perturbed=True)
+  (/379): BoundConv(name=/379, inputs=[/input-323, /220, /221], perturbed=True)
+  (/380): BoundAdd(name=/380, inputs=[/379, /input-307], perturbed=True)
+  (/381): BoundRelu(name=/381, inputs=[/380], perturbed=True)
+  (/382): BoundReduceMean(name=/382, inputs=[/381], perturbed=True)
+  (/383): BoundFlatten(name=/383, inputs=[/382], perturbed=True)
+  (/384): BoundLinear(name=/384, inputs=[/383, /222, /223], perturbed=True)
+  (/input/reciprocal): BoundReciprocal(name=/input/reciprocal, inputs=[/2], perturbed=False)
+  (/input/mul): BoundMul(name=/input/mul, inputs=[/261, /input/reciprocal], perturbed=True)
+)
+Original output in the first batch: tensor([[-2.92217040e+00, -5.61908901e-01, -2.71155930e+00, -3.49964809e+00,
+         -7.20719337e-01, -2.64924479e+00, -1.71648061e+00, -3.61995906e-01,
+          2.52108395e-01, -2.61865687e+00, -5.12510157e+00, -2.20526958e+00,
+         -3.20281029e+00, -4.38204765e+00, -3.39219689e+00, -3.05919361e+00,
+         -9.25789595e-01, -2.90155458e+00, -2.91050959e+00, -3.37559080e+00,
+         -3.21863866e+00, -1.06657994e+00, -2.91860032e+00,  1.74834311e-01,
+         -1.01034057e+00, -1.46148801e+00, -3.05556202e+00, -3.86926913e+00,
+         -2.87565684e+00, -2.66083288e+00, -7.83665538e-01, -7.97598898e-01,
+         -1.90409824e-01, -5.89947760e-01, -7.10417271e-01, -7.95032859e-01,
+          8.83023500e-01,  6.25271082e-01,  2.61733159e-02, -2.79860210e+00,
+         -2.26995969e+00, -1.72995353e+00, -1.96849072e+00, -2.01173139e+00,
+         -1.15841699e+00, -8.22426558e-01, -2.66200280e+00, -1.04437900e+00,
+         -3.03963542e+00, -1.87439954e+00, -4.86088723e-01,  7.70653039e-02,
+         -2.74888420e+00, -1.23408985e+00,  1.62360609e+00, -2.54177451e+00,
+          2.19531015e-01, -8.38873088e-01, -4.36560005e-01, -1.09577310e+00,
+          4.20937128e-02, -2.06328321e+00,  7.54638195e-01,  2.65278131e-01,
+         -2.25326729e+00, -3.81129599e+00, -7.14959279e-02,  1.30013382e+00,
+         -6.58901155e-01, -3.76183987e-01, -1.71797705e+00, -2.56185365e+00,
+         -2.64277625e+00, -8.90065908e-01,  4.35690731e-02, -1.89631641e+00,
+          7.17270598e-02,  7.48742342e-01, -1.07934272e+00, -4.33995515e-01,
+         -4.35818815e+00, -2.30453420e+00,  4.65478539e-01, -4.48260099e-01,
+         -2.65021491e+00, -6.44190133e-01, -5.67066744e-02, -1.61731362e-01,
+         -1.11728215e+00, -2.56696057e+00, -1.89756727e+00, -2.44724774e+00,
+         -8.14491749e-01, -1.81677020e+00, -8.47429335e-01, -3.05511594e+00,
+         -1.76770225e-01, -1.60638332e+00, -1.87180305e+00, -2.57314467e+00,
+         -2.63058257e+00, -3.22916532e+00, -1.83065093e+00, -2.01249266e+00,
+         -3.46309209e+00, -4.17035770e+00, -3.30123520e+00, -2.11690378e+00,
+         -1.81738234e+00, -4.75369751e-01, -4.55818796e+00, -2.48971629e+00,
+          9.68984663e-01, -1.68547440e+00, -2.33783817e+00, -3.67925262e+00,
+         -2.23456073e+00, -4.85442698e-01, -1.60521674e+00, -1.48193800e+00,
+         -3.71051192e+00, -1.14091861e+00, -5.77643514e-01, -1.95409811e+00,
+         -1.60630608e+00, -8.50340843e-01, -1.29932785e+00, -2.99490452e+00,
+         -2.87362099e+00, -3.36583042e+00, -2.04789758e+00, -2.39345002e+00,
+         -2.06267691e+00, -3.15941244e-01, -3.63227558e+00, -4.54122782e+00,
+         -2.99860406e+00, -3.51442957e+00, -3.37831306e+00, -1.94766939e+00,
+         -1.98234344e+00, -2.90901399e+00, -5.21074820e+00, -3.14955521e+00,
+         -3.68631077e+00, -2.97728086e+00, -4.07745314e+00, -4.03774786e+00,
+         -3.76088309e+00, -4.71887589e+00, -3.09200549e+00,  7.14150524e+00,
+          7.63727903e+00,  1.15596259e+00,  6.10576105e+00,  5.02885294e+00,
+          1.62520065e+01,  6.63385963e+00,  2.91563225e+00, -1.04672694e+00,
+          2.28685403e+00,  5.01047230e+00,  5.53851318e+00,  1.51103628e+00,
+          1.84362039e-01, -1.71237981e+00, -4.93381247e-02,  7.17130244e-01,
+         -9.22466159e-01,  1.51067305e+00, -1.73753631e+00,  2.17168546e+00,
+         -6.81189775e-01,  1.72653723e+00, -6.71998262e-01,  2.04937100e+00,
+          1.21103382e+00, -2.27452898e+00, -1.32525051e+00,  9.93021846e-01,
+          3.14269841e-01, -1.62545073e+00,  8.49286616e-01, -2.59873509e-01,
+          7.12883770e-01,  1.54577017e+00,  2.32144213e+00,  3.92998576e+00,
+          6.61497593e-01,  9.94690835e-01, -7.25980382e-03,  8.93783331e-01,
+          1.65800977e+00,  2.66302395e+00,  1.89375103e+00,  4.87845278e+00,
+          7.00173438e-01,  1.78953022e-01, -1.78916156e-01,  1.46484935e+00,
+          2.05662441e+00,  4.19196796e+00, -1.99370265e-01,  1.67647433e+00,
+          3.34625983e+00,  5.83244562e-01,  6.45864546e-01,  4.43777370e+00,
+          6.32091939e-01, -1.21858644e+00, -5.26993036e-01,  3.33140045e-01,
+          4.46580791e+00,  5.35922956e+00,  3.60567927e+00,  7.49197197e+00,
+          7.04604340e+00,  7.83284855e+00,  1.00774860e+01,  1.13556423e+01,
+          1.02502222e+01,  2.29982162e+00,  5.32810509e-01,  6.58483148e-01,
+         -1.65949512e+00, -2.09462094e+00,  8.15833092e-01, -8.02986622e-01,
+          1.41199088e+00, -8.45657229e-01,  1.57399845e+00,  8.15292358e-01,
+          1.61641860e+00, -1.15575755e+00, -5.36318839e-01, -1.13041449e+00,
+         -2.71382427e+00, -7.93506429e-02,  3.59326386e+00,  4.88852262e+00,
+          2.22174335e+00,  2.69324255e+00,  2.89260077e+00, -2.60041356e-01,
+         -1.72113702e-02,  3.95554042e+00, -6.52827859e-01,  5.20481873e+00,
+         -9.73955512e-01, -1.71507239e+00, -1.01480615e+00,  1.80472445e+00,
+          9.85242248e-01,  1.67120755e+00,  2.38958430e+00,  9.61081684e-01,
+          1.70709121e+00,  8.06544542e-01, -9.43043947e-01,  2.22691536e+00,
+          8.56211126e-01, -6.79761767e-01,  1.60044289e+00,  4.92367601e+00,
+          3.75392747e+00,  5.57544613e+00,  4.58432484e+00,  3.10597444e+00,
+         -3.12354416e-01, -4.09263611e+00, -4.06521082e+00, -2.14414477e+00,
+         -4.66109991e+00,  7.28017569e-01, -3.44547176e+00, -2.61270666e+00,
+         -2.37713385e+00, -2.23072529e+00, -4.12288809e+00, -4.41749334e+00,
+         -3.05351090e+00,  1.52305996e+00,  2.04924154e+00,  7.99979806e-01,
+          1.50868043e-01, -4.51370984e-01, -3.09503770e+00, -2.67418623e+00,
+         -2.79238582e+00, -4.50337458e+00, -1.02721047e+00, -2.82225466e+00,
+         -3.98585081e-01, -1.29388428e+00, -3.87601256e+00, -4.46709633e+00,
+         -5.06932688e+00, -3.33189249e+00, -2.10669065e+00,  1.34880424e+00,
+         -2.85906291e+00, -1.49463177e+00, -2.87143922e+00, -2.43723917e+00,
+         -2.27956510e+00, -1.80527174e+00, -2.95425200e+00, -4.21520042e+00,
+         -2.69167900e+00, -2.47615671e+00, -2.11522937e+00, -2.55373454e+00,
+         -3.75573134e+00, -3.34173501e-01, -1.25359869e+00, -2.30896163e+00,
+         -2.48039651e+00, -5.04319477e+00, -1.98440611e+00,  1.02453685e+00,
+          4.82784480e-01, -1.36620104e+00, -1.42812598e+00, -2.38574576e+00,
+         -3.38509512e+00, -1.90294182e+00, -3.18803132e-01, -2.44632363e+00,
+         -1.56905937e+00, -3.29954028e+00, -7.62241900e-01, -1.23015940e+00,
+          9.15290043e-02, -1.24021840e+00, -2.84080982e+00, -3.45602417e+00,
+         -4.14667940e+00, -1.87212479e+00,  7.83733785e-01,  3.35822135e-01,
+         -1.05393684e+00, -7.92051613e-01, -1.94789922e+00, -2.50949883e+00,
+         -3.31361651e+00, -2.94636279e-01, -3.11265826e+00, -4.34286737e+00,
+         -1.78549027e+00, -4.24563837e+00, -3.13276458e+00, -4.87339354e+00,
+         -2.21505380e+00, -7.84296155e-01, -1.23709071e+00,  1.36527383e+00,
+         -1.41997159e-01, -3.65117908e+00, -1.73352569e-01, -1.25260487e-01,
+         -1.70727992e+00, -1.68953562e+00, -1.56958878e+00,  7.00525224e-01,
+          5.44608712e-01, -5.71223311e-02, -2.77184844e+00, -1.86232543e+00,
+          5.52863359e-01,  3.59210044e-01, -3.29926062e+00, -2.13885117e+00,
+         -4.98586988e+00, -2.07839322e+00, -1.82556748e+00, -3.44732547e+00,
+         -4.40015697e+00,  6.96952403e-01, -2.46995783e+00, -3.00279093e+00,
+         -1.07697845e+00, -1.70431685e+00,  2.66244262e-01, -1.76860499e+00,
+         -3.22712636e+00, -2.64700794e+00, -2.49128318e+00, -5.41832298e-02,
+         -3.41354847e+00, -1.64010572e+00, -2.23579478e+00, -2.89122224e+00,
+         -3.08614206e+00, -3.01622224e+00, -1.51513159e+00, -3.84227276e-01,
+         -8.74272406e-01, -1.43642998e+00,  1.46782398e+00, -8.23691607e-01,
+          2.12530375e+00,  9.30924654e-01,  1.15705323e+00, -1.70004261e+00,
+         -2.09306812e+00,  4.93677072e-02,  2.83806413e-01,  2.69113374e+00,
+          1.11302316e+00, -1.00413370e+00, -1.02611864e+00, -1.10092306e+00,
+          4.02828544e-01,  4.70045924e-01,  2.40440178e+00,  2.45579863e+00,
+          6.72048867e-01,  2.08113122e+00,  7.97404110e-01, -8.46549451e-01,
+          2.59402823e+00, -1.24480136e-01,  7.00617015e-01,  1.14830621e-01,
+         -1.57331407e-01, -1.41468942e+00, -7.26413608e-01,  3.33584994e-01,
+          1.51926315e+00,  3.54913020e+00,  2.93373513e+00, -1.01507401e+00,
+          2.55273175e+00, -2.19565988e-01,  2.25222993e+00, -2.48797491e-01,
+          2.85045433e+00, -1.71719277e+00, -1.07468772e+00,  1.53087437e+00,
+          2.64111578e-01,  5.57154007e-02, -7.45171010e-01, -1.52170300e+00,
+         -4.06752259e-01,  1.38224149e+00, -6.18635833e-01,  9.56474066e-01,
+         -2.76864320e-01, -1.70850253e+00, -9.23683703e-01,  2.64730310e+00,
+          3.03484869e+00, -2.66716003e-01,  1.27346683e+00,  1.69186842e+00,
+          1.88174033e+00,  2.69470334e+00, -2.31457688e-02,  9.28887069e-01,
+         -4.59090292e-01,  1.14364207e+00,  5.92219830e+00,  1.94958282e+00,
+          2.27589273e+00,  2.44358778e-01, -7.03300416e-01,  6.35923803e-01,
+          2.05564904e+00,  3.80077451e-01, -1.18825808e-01,  1.36627305e+00,
+          1.12622392e+00,  6.38270497e-01,  1.17994003e-01, -4.28728253e-01,
+          1.79364324e+00,  7.47406006e-01,  3.14796591e+00,  1.37796831e+00,
+          8.22564781e-01,  2.32976064e-01,  1.97439432e+00, -2.26783013e+00,
+          8.29198897e-01,  7.20952034e-01,  4.90746319e-01,  3.12758899e+00,
+          1.52599680e+00, -3.34972948e-01,  4.99940783e-01,  3.15614700e+00,
+          1.26272285e+00, -1.42054772e+00, -7.28790820e-01, -3.09689260e+00,
+         -6.07332960e-03, -9.42425311e-01,  2.46293807e+00,  2.30922627e+00,
+         -1.31923056e+00,  1.16260028e+00,  2.13439250e+00, -6.88687563e-01,
+         -8.74496460e-01, -1.22531092e+00,  2.15145898e+00,  1.42527258e+00,
+          1.91605031e+00,  8.25568795e-01, -7.13052511e-01,  9.85161185e-01,
+         -1.12662876e+00,  2.49842072e+00,  3.26720190e+00,  2.77795029e+00,
+         -2.20835519e+00,  1.44238544e+00,  9.28181887e-01,  1.49030912e+00,
+         -1.91729558e+00, -3.04450154e+00,  3.68629098e+00,  2.75030804e+00,
+          2.36311331e-01, -1.63222504e+00,  1.66680977e-01,  1.48567021e-01,
+         -1.11139989e+00,  6.67149663e-01,  1.45889473e+00,  1.03556454e+00,
+          1.38356686e+00,  3.99031907e-01,  1.41246355e+00, -7.31655419e-01,
+         -1.56524241e+00, -2.86231303e+00, -1.39618409e+00,  2.93241596e+00,
+         -1.50584817e+00,  1.39511728e+00,  2.77555180e+00,  9.19602036e-01,
+         -1.03473067e+00,  1.41189981e+00,  2.65274358e+00, -1.28513563e+00,
+          7.89346397e-01,  5.99786103e-01, -1.83706129e+00, -1.55137050e+00,
+          3.13204932e+00, -1.84290349e-01, -7.60313153e-01,  4.00532573e-01,
+          3.38655949e-01,  2.25692773e+00,  2.08704329e+00,  2.38577986e+00,
+          1.28065312e+00, -5.93566954e-01, -1.73070073e-01, -1.11082506e+00,
+         -1.72546017e+00, -1.11091053e+00,  2.18163753e+00, -1.45897961e+00,
+          5.20296514e-01,  2.55100465e+00,  9.16544020e-01,  4.41798449e-01,
+         -5.66544235e-01, -4.44992214e-01,  8.85589182e-01,  1.40039122e+00,
+         -5.13876915e-01,  1.42349410e+00,  1.05719984e+00,  1.19434714e+00,
+         -3.60533059e-01,  7.85561085e-01,  3.01774216e+00,  2.38790655e+00,
+         -1.98363438e-01,  1.41805804e+00,  1.52183294e+00,  5.42331338e-01,
+          2.21093416e+00,  3.00461864e+00, -1.08108066e-01,  9.34204638e-01,
+         -1.96914637e+00,  2.10451937e+00,  1.08633029e+00,  5.79665303e-01,
+          2.53654552e+00,  9.42057848e-01,  5.09099603e-01, -3.69190186e-01,
+          1.05807197e+00,  9.52251613e-01,  1.41695762e+00, -4.42482233e-02,
+         -2.50945139e+00, -7.43101537e-01,  1.26483917e-01,  6.31845474e-01,
+          3.72958779e+00, -7.36309171e-01,  1.31877303e+00,  7.65389740e-01,
+          1.49453652e+00,  5.09416878e-01, -3.62451494e-01,  3.20690656e+00,
+          2.82423949e+00,  4.88170594e-01,  3.86256665e-01, -3.82210553e-01,
+          2.89703321e+00,  3.99643707e+00, -1.18240404e+00,  1.65890086e+00,
+          2.37211490e+00,  7.68317357e-02,  5.61254263e-01,  2.36102080e+00,
+         -7.82229662e-01,  3.01396221e-01, -1.15967408e-01, -4.14126664e-01,
+          1.55784369e+00, -2.59294659e-01,  1.25173956e-01,  6.23522222e-01,
+          1.48820007e+00, -7.85341799e-01,  1.82199240e+00, -8.94158900e-01,
+         -1.15609777e+00,  4.06905270e+00,  1.34052432e+00,  2.77825546e+00,
+         -3.02162147e+00,  3.64996934e+00,  2.71545720e+00, -1.12729967e+00,
+         -2.81130528e+00, -3.39900661e+00,  4.09322309e+00, -1.09739125e+00,
+          8.50094199e-01, -1.63790834e+00,  6.58713520e-01,  3.11754680e+00,
+          1.25945389e+00,  2.49774384e+00,  6.59108758e-01,  4.40652072e-02,
+         -8.66838098e-01, -1.18544567e+00,  5.27148664e-01, -2.32568169e+00,
+          1.72792888e+00,  1.66700912e+00,  1.88220477e+00,  4.03164673e+00,
+          3.63723069e-01, -1.40922785e+00,  1.02233005e+00,  1.59160423e+00,
+          5.58480501e-01,  1.75015187e+00, -1.22324133e+00, -1.00972071e-01,
+          3.42819810e+00, -4.50433999e-01,  7.38026917e-01, -5.99311113e-01,
+         -3.23727876e-01,  1.14929450e+00,  1.46926910e-01,  1.49474394e+00,
+         -1.39412999e-01, -2.22436380e+00, -1.98220253e+00, -9.42950308e-01,
+         -3.14903587e-01,  9.03020084e-01, -4.03336316e-01,  5.71723282e-01,
+          6.21404767e-01,  4.39109057e-01,  7.85775781e-01,  2.85546124e-01,
+          2.13385892e+00,  1.67860627e+00,  1.22688971e-01,  1.40928066e+00,
+         -4.39336210e-01,  8.04062009e-01,  1.52299857e+00, -4.24044672e-03,
+         -7.00330794e-01,  9.50106621e-01, -9.83554661e-01, -4.05119509e-01,
+          7.85050765e-02, -9.82814491e-01, -1.92079401e+00, -6.53868794e-01,
+         -1.67531216e+00,  2.86146969e-01,  1.75029133e-02,  1.07286239e+00,
+          1.01250827e+00,  2.55071974e+00,  2.30822772e-01, -1.68505590e-02,
+         -1.68706501e+00,  5.01765572e-02,  5.66312522e-02,  1.67117751e+00,
+          1.80720758e+00, -1.97775066e+00, -2.45458916e-01,  7.72832692e-01,
+          7.86961973e-01, -2.87632942e+00,  1.80310619e+00,  3.25062227e+00,
+          6.10576153e-01,  3.31157851e+00,  1.38755679e+00,  2.14029908e+00,
+          2.40875936e+00,  7.55656481e-01,  6.62785828e-01, -3.87780845e-01,
+          2.39565682e+00,  1.69576275e+00, -1.24734533e+00,  1.31709099e-01,
+          2.68948436e+00,  1.41252053e+00, -2.11928749e+00, -1.68919516e+00,
+          2.67859006e+00,  2.10081506e+00,  7.57125556e-01,  1.32275343e+00,
+          3.64649892e+00,  7.42285788e-01,  1.45018530e+00, -1.70022452e+00,
+         -3.49484026e-01,  2.08440876e+00,  2.28361773e+00, -9.83809888e-01,
+         -1.28194761e+00,  9.94978607e-01,  3.15551782e+00, -8.86390626e-01,
+          1.21608162e+00,  1.73565313e-01, -2.69878364e+00,  5.67241549e-01,
+         -1.28036253e-02,  6.66960239e-01,  1.93529582e+00,  2.15660954e+00,
+         -4.00376976e-01, -1.97271705e-01,  2.98761487e+00,  1.14680791e+00,
+          1.70644283e+00,  1.60857248e+00,  2.00955462e+00,  1.89501607e+00,
+          1.66414487e+00,  9.84160244e-01,  2.33858094e-01, -7.76923180e-01,
+          2.59484601e+00,  1.78965807e+00, -9.04383600e-01,  1.61092067e+00,
+          2.15431523e+00,  2.04516366e-01,  4.30975723e+00,  9.53328967e-01,
+          2.67226553e+00,  9.04914021e-01, -1.39890683e+00,  6.00757062e-01,
+          1.58754408e+00,  2.54215431e+00,  7.24187970e-01, -9.62243974e-02,
+          2.21892619e+00, -4.04498689e-02, -4.54014158e+00,  2.12744117e-01,
+         -2.66323233e+00,  2.26525283e+00,  2.95303106e-01,  7.50168324e-01,
+          3.94835424e+00, -5.10288030e-02,  2.89789498e-01,  2.23608160e+00,
+         -1.05688524e+00,  2.36291274e-01, -2.77384591e+00, -8.92817557e-01,
+          5.89818537e-01, -9.89205092e-02,  2.42918158e+00,  2.82504511e+00,
+          4.97775495e-01, -1.34998012e+00, -9.91169572e-01,  8.12822580e-01,
+          3.43717277e-01, -1.38631952e+00,  6.38863266e-01,  3.59034091e-01,
+          2.10770234e-01,  1.06502986e+00,  2.57525229e+00,  1.81759223e-01,
+          1.89038789e+00, -1.16675448e+00, -1.87216997e-01, -1.89268023e-01,
+          3.17579484e+00,  4.10310078e+00, -6.32393301e-01, -3.30921471e-01,
+          7.42253351e+00,  8.61699522e-01,  1.19472956e-02,  1.16957378e+00,
+         -2.76147723e+00,  1.17814422e+00, -1.00157332e+00,  2.38465238e+00,
+          2.80890894e+00,  1.08529411e-01,  1.12297678e+00,  1.94115126e+00,
+          3.26659870e+00,  2.66329229e-01,  3.16953635e+00,  1.89830208e+00,
+          1.70041335e+00, -7.13964343e-01, -8.01372901e-02, -7.31711984e-01,
+          1.03968465e+00,  5.80623329e-01,  1.32570195e+00,  1.65705174e-01,
+         -7.70940423e-01,  3.44369602e+00,  3.03256965e+00, -3.30820322e-01,
+          1.64360189e+00, -1.44539714e-01,  2.72830939e+00, -3.04737866e-01,
+          1.96146393e+00, -7.48682976e-01,  9.47727486e-02,  2.51227593e+00,
+          1.47901177e-02, -6.51818633e-01, -7.62799084e-01,  4.48067999e+00,
+          4.24575186e+00,  6.37167275e-01,  5.21072769e+00,  1.09533799e+00,
+         -4.23760235e-01,  2.23590565e+00, -1.86148262e+00, -1.28813887e+00,
+         -1.10483754e+00,  1.36278450e+00,  3.48725796e+00,  3.65506935e+00,
+         -1.33236957e+00,  2.72527516e-01, -1.18308917e-01, -1.22689474e+00,
+         -7.08643198e-01, -4.33602333e-01,  1.05243194e+00, -4.56735462e-01,
+         -2.83609366e+00, -1.20695722e+00,  1.33534336e+00,  6.03593969e+00,
+          7.61671185e-01,  9.36136305e-01, -1.25341880e+00,  3.52550775e-01,
+         -8.42719018e-01, -6.41713977e-01, -1.49099350e+00,  1.21472979e+00,
+         -5.28836250e-01, -6.67003751e-01, -1.70807028e+00, -1.06517744e+00,
+         -2.22925454e-01,  3.99405867e-01,  5.90905666e-01,  1.83449960e+00,
+          1.18934822e+00, -2.00342917e+00, -1.54625654e+00, -6.79154694e-01,
+          8.65574658e-01, -3.04033685e+00, -2.25854087e+00,  1.05290437e+00,
+          1.12435353e+00,  1.28381336e+00, -3.66009384e-01, -1.14714384e+00,
+          3.30238193e-01, -8.84708762e-01,  1.11184336e-01, -1.12577343e+00,
+          1.07103860e+00,  6.65805578e-01,  1.43387222e+00,  1.09633780e+00,
+          1.18957233e+00, -4.63389397e-01, -4.30365026e-01,  1.46659219e+00,
+         -5.16739249e-01, -8.31935108e-01, -1.63943768e+00,  6.05732091e-02,
+         -1.60997594e-03, -7.67655790e-01, -7.09745467e-01, -2.51748300e+00,
+         -2.78710294e+00, -1.30862141e+00, -1.20523405e+00, -7.71667480e-01,
+         -7.39853561e-01, -2.44863820e+00,  3.18288040e+00, -7.94955075e-01,
+         -1.29918706e+00,  1.21060538e+00,  4.95597661e-01,  7.98382759e-01,
+          7.34878540e-01, -4.31526065e-01, -1.24817811e-01, -1.86075413e+00,
+         -1.03733969e+00, -1.04796278e+00, -5.46036959e-01,  3.30854750e+00,
+         -4.07206535e-01, -1.74072385e-01, -2.42236781e+00, -6.43364489e-02,
+         -2.75251293e+00,  1.87472129e+00,  1.29615343e+00, -1.01775646e+00,
+         -5.26988387e-01,  3.53689241e+00,  1.50036111e-01, -3.06610990e+00,
+         -3.99988979e-01, -1.69988048e+00, -4.07547855e+00,  2.45177531e+00,
+          1.44613302e+00, -3.73580050e+00,  1.12493956e+00, -2.33506846e+00,
+          3.71014625e-02, -5.37161648e-01, -3.39138061e-02,  2.68522650e-04,
+          3.40536267e-01, -2.39875674e+00,  2.91941118e+00,  4.42866772e-01]],
+       device='cuda:0')
+build batch [1/1]
+Batched CROWN: node BoundConv(name=/input-3, inputs=[/input/mul, /116, /117], perturbed=True), unstable size 4283
+  0%|          | 0/4283 [00:00<?, ?it/s]  0%|          | 0/4283 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/abcrown.py", line 414, in <module>
+    abcrown.main()
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/abcrown.py", line 301, in main
+    verified_status, ret = self.incomplete_verifier(
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/incomplete_verifier_func.py", line 79, in incomplete_verifier
+    global_lb, ret = model.build(
+                     ^^^^^^^^^^^^
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/beta_CROWN_solver.py", line 679, in build
+    ret = self.net.compute_bounds(
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/bound_general.py", line 1415, in compute_bounds
+    return self._compute_bounds_main(C=C,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/bound_general.py", line 1513, in _compute_bounds_main
+    self.check_prior_bounds(final, C=C)
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/bound_general.py", line 944, in check_prior_bounds
+    self.check_prior_bounds(n)
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/bound_general.py", line 944, in check_prior_bounds
+    self.check_prior_bounds(n)
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/bound_general.py", line 944, in check_prior_bounds
+    self.check_prior_bounds(n)
+  [Previous line repeated 113 more times]
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/bound_general.py", line 966, in check_prior_bounds
+    self.compute_intermediate_bounds(
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/bound_general.py", line 1051, in compute_intermediate_bounds
+    node.lower, node.upper = self.backward_general(
+                             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/backward_bound.py", line 189, in backward_general
+    ret = self.batched_backward(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/backward_bound.py", line 86, in batched_backward
+    batch_ret = self.backward_general(
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/backward_bound.py", line 342, in backward_general
+    lb, ub = self.concretize_bounds(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/concretize_bounds.py", line 104, in concretize_bounds
+    new_lower, new_upper, has_constraints = _call_concretize(
+                                            ^^^^^^^^^^^^^^^^^
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/concretize_bounds.py", line 54, in _call_concretize
+    return backward_concretize(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/concretize_bounds.py", line 277, in backward_concretize
+    root.lb, root.ub, has_constraints_this_root = self.concretize_root(
+                                                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/concretize_bounds.py", line 238, in concretize_root
+    lb = concretize_constant(lA) if (lA is not None) else None
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/concretize_bounds.py", line 232, in concretize_constant
+    return A.matmul(fv, input_shape=input_shape)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/auto_LiRPA/patches.py", line 302, in matmul
+    input = input.expand(input_shape)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: expand(torch.cuda.FloatTensor{[1, 3, 1, 1]}, size=[1, 150528]): the number of sizes provided (2) must be greater or equal to the number of dimensions in the tensor (4)

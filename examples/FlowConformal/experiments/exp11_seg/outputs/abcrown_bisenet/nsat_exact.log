@@ -1,0 +1,83 @@
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2530951
+Traceback (most recent call last):
+  File "/isis/home/sasakis/v/other/neuralsat/src/helper/network/read_onnx.py", line 136, in _parse_onnx
+    output_pytorch = pytorch_model(dummy).detach().numpy()
+  File "/isis/home/sasakis/miniconda3/envs/neuralsat/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/isis/home/sasakis/miniconda3/envs/neuralsat/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/isis/home/sasakis/v/other/neuralsat/src/helper/network/onnx2pytorch/convert/model.py", line 233, in forward
+    activations[out_op_id] = op(*in_activations)
+  File "/isis/home/sasakis/miniconda3/envs/neuralsat/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/isis/home/sasakis/miniconda3/envs/neuralsat/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/isis/home/sasakis/miniconda3/envs/neuralsat/lib/python3.10/site-packages/torch/nn/modules/flatten.py", line 47, in forward
+    return input.flatten(self.start_dim, self.end_dim)
+IndexError: Dimension out of range (expected to be in range of [-1, 0], but got 1)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/isis/home/sasakis/v/other/neuralsat/src/helper/network/read_onnx.py", line 244, in parse_onnx
+    return _parse_onnx(path=path, input_shape=input_shape, output_shape=output_shape)
+  File "<@beartype(helper.network.read_onnx._parse_onnx) at 0x788123f82290>", line 77, in _parse_onnx
+  File "/isis/home/sasakis/v/other/neuralsat/src/helper/network/read_onnx.py", line 141, in _parse_onnx
+    raise OnnxConversionError
+helper.misc.error.OnnxConversionError
+[!] Gurobi License not found!
+
+ [!] GlobalSettings:
+	- use_restart                             : True
+	- use_mip_tightening                      : False
+	- use_attack                              : True
+	- attack_interval                         : 10
+	- use_mip_verify                          : True
+	- input_splitting_threshold               : 0.5
+	- hidden_splitting_threshold              : 0.01
+	- safety_num_input_perturbed              : 200
+	- skip_preprocess                         : False
+	- use_save_reasoning_step                 : False
+	- max_iterations                          : 1000000000.0
+	- skip_initial_worst_bound                : -1000000.0
+	- max_domains                             : 1000000000.0
+	- use_decompose                           : False
+	- restart_current_hidden_branches         : 2000
+	- restart_visited_hidden_branches         : 20000
+	- restart_current_input_branches          : 20000
+	- restart_visited_input_branches          : 200000
+	- restart_max_runtime                     : 60.0
+	- restart_max_runtime_percentage          : 0.4
+	- mip_tightening_patience                 : 10
+	- mip_tightening_timeout_per_neuron       : 15.0
+	- mip_tightening_topk                     : 64
+	- use_gpu_tightening                      : False
+	- gpu_tightening_current_hidden_branches  : 1000
+	- gpu_tightening_visited_hidden_branches  : 5000
+	- gpu_tightening_timeout                  : 10.0
+	- gpu_tightening_patience                 : 10
+	- gpu_tightening_topk                     : 500
+	- use_mip_attack                          : False
+	- mip_verify_threshold                    : 2
+	- default_abstraction_method              : backward
+	- share_alphas                            : False
+	- backward_batch_size                     : inf
+	- forward_max_dim                         : 10000
+	- forward_dynamic                         : False
+	- use_decompose_incomplete                : False
+	- init_abstraction_method                 : crown-optimized
+	- subverifier_decision_method             : smart
+	- verify_candidate_batch                  : 3
+	- verify_last_timeout                     : 200.0
+	- verify_interm_timeout                   : 20.0
+	- sequential_batch                        : 100
+	- use_sequential_abstract_forward         : False
+	- verify_extra_opts                       : {'sparse_intermediate_bounds': True}
+	- verify_splitting_strategy               : hidden
+	- use_extra_substitution                  : False
+	- verify_max_iteration                    : 4
+	- verify_candidate_num                    : 128
+	- verify_interpolate_factor               : 0.5
+

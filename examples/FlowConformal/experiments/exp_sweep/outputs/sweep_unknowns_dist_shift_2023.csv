@@ -1,0 +1,9 @@
+benchmark,config,instance,verdict,ground_truth,outcome,wall_s,budget_s,over_budget,coverage,q,error,timestamp
+dist_shift_2023,control,mnist_concat.onnx+index5291_delta0.13.vnnlib,UNKNOWN,UNSAT,still_unknown,67.1,300,False,1.0000,4.7619,,2026-07-25T23:11:43.029413+00:00
+dist_shift_2023,e4k,mnist_concat.onnx+index5291_delta0.13.vnnlib,UNKNOWN,UNSAT,still_unknown,118.1,300,False,1.0000,5.3711,,2026-07-25T23:12:50.178796+00:00
+dist_shift_2023,e4k_nt20k,mnist_concat.onnx+index5291_delta0.13.vnnlib,UNKNOWN,UNSAT,still_unknown,230.8,300,False,0.9995,5.8349,,2026-07-25T23:14:48.295832+00:00
+dist_shift_2023,e4k_fals,mnist_concat.onnx+index5291_delta0.13.vnnlib,UNKNOWN,UNSAT,still_unknown,110.6,300,False,1.0000,5.3711,,2026-07-25T23:18:39.123686+00:00
+dist_shift_2023,control,mnist_concat.onnx+index2750_delta0.13.vnnlib,UNKNOWN,UNSAT,still_unknown,52.3,300,False,1.0000,5.2812,,2026-07-25T23:20:29.762151+00:00
+dist_shift_2023,e4k,mnist_concat.onnx+index2750_delta0.13.vnnlib,UNKNOWN,UNSAT,still_unknown,111.0,300,False,1.0000,5.5594,,2026-07-25T23:21:22.039270+00:00
+dist_shift_2023,e4k_nt20k,mnist_concat.onnx+index2750_delta0.13.vnnlib,UNSAT,UNSAT,converted_correct,209.7,300,False,0.9995,5.2170,,2026-07-25T23:23:13.018985+00:00
+dist_shift_2023,e4k_fals,mnist_concat.onnx+index2750_delta0.13.vnnlib,UNKNOWN,UNSAT,still_unknown,130.5,300,False,1.0000,5.5594,,2026-07-25T23:26:42.690433+00:00

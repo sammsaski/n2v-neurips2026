@@ -1,0 +1,18 @@
+general:
+  device: cuda
+model:
+  name: Customized("bisenet_n2v_probe", "bisenet_exact")
+data:
+  dataset: Customized("bisenet_n2v_probe", "bisenet_pixel_data")
+  num_outputs: 12
+  start: 0
+  end: 1
+specification:
+  norm: .inf
+  epsilon: 0.00392156862745098
+attack:
+  pgd_order: skip
+solver:
+  batch_size: 4
+bab:
+  timeout: 600

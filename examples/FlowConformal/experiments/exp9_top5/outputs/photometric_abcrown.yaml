@@ -1,0 +1,17 @@
+general:
+  device: cuda
+model:
+  name: Customized("resnet_photometric_probe", "resnet50_photometric")
+data:
+  dataset: Customized("resnet_photometric_probe", "resnet50_photometric_data")
+  num_outputs: 1000
+  start: 0
+  end: 1
+specification:
+  type: bound
+attack:
+  pgd_order: skip
+solver:
+  batch_size: 4
+bab:
+  timeout: 600

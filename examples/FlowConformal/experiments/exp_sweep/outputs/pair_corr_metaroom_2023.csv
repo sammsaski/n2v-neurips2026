@@ -1,0 +1,7 @@
+benchmark,instance,binding_pair,rho_binding,overpay_ratio,margin_emp_q,margin_boxstyle_q,mean_top5_rho,n_samples,error
+metaroom_2023,6cnn_tz_35_5_no_custom_OP.onnx+spec_idx_176_eps_0.00001000.vnnlib,5-18,nan,1.00,3.7388,3.7388,nan,4000,
+metaroom_2023,4cnn_tz_65_10_no_custom_OP.onnx+spec_idx_79_eps_0.00001000.vnnlib,10-1,nan,0.00,0.1066,0.1066,nan,4000,
+metaroom_2023,6cnn_tz_65_10_no_custom_OP.onnx+spec_idx_196_eps_0.00001000.vnnlib,10-11,nan,0.00,7.6610,7.6610,nan,4000,
+metaroom_2023,6cnn_ry_30_5_no_custom_OP.onnx+spec_idx_114_eps_0.00000436.vnnlib,5-19,0.059,1.26,1.9917,1.9895,0.172,4000,
+metaroom_2023,4cnn_ry_47_7_no_custom_OP.onnx+spec_idx_23_eps_0.00000436.vnnlib,7-5,nan,0.00,1.4519,1.4519,nan,4000,
+metaroom_2023,6cnn_ry_5_0_no_custom_OP.onnx+spec_idx_130_eps_0.00000436.vnnlib,0-15,nan,0.00,5.4826,5.4826,nan,4000,

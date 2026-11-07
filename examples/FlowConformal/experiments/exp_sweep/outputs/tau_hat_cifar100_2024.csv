@@ -1,0 +1,11 @@
+benchmark,instance,tau_hat_ks,dkw_band,tail_mass_true,tail_mass_flow,n_true_incov,n_flow,q,coverage,wall_s,error
+cifar100_2024,CIFAR100_resnet_medium.onnx+CIFAR100_resnet_medium_prop_idx_7641_sidx_1041_eps_0.0039.vnnlib,0.0349,0.0215,0.00000,0.00000,3997,4000,9.8953,0.9995,99.1,
+cifar100_2024,CIFAR100_resnet_medium.onnx+CIFAR100_resnet_medium_prop_idx_2132_sidx_6868_eps_0.0039.vnnlib,0.0385,0.0215,0.00000,0.00000,4000,4000,10.7430,1.0000,63.8,
+cifar100_2024,CIFAR100_resnet_medium.onnx+CIFAR100_resnet_medium_prop_idx_6232_sidx_3020_eps_0.0039.vnnlib,0.0327,0.0215,0.00000,0.00000,3998,4000,11.4381,1.0000,64.3,
+cifar100_2024,CIFAR100_resnet_medium.onnx+CIFAR100_resnet_medium_prop_idx_9694_sidx_2810_eps_0.0039.vnnlib,0.0375,0.0215,0.00000,0.00000,3995,4000,11.1442,0.9995,109.2,
+cifar100_2024,CIFAR100_resnet_medium.onnx+CIFAR100_resnet_medium_prop_idx_4760_sidx_4651_eps_0.0039.vnnlib,0.0255,0.0215,0.00000,0.00000,4000,4000,10.3117,0.9995,63.5,
+cifar100_2024,CIFAR100_resnet_medium.onnx+CIFAR100_resnet_medium_prop_idx_6135_sidx_4586_eps_0.0039.vnnlib,0.0300,0.0215,0.00000,0.00000,4000,4000,10.4295,0.9995,63.2,
+cifar100_2024,CIFAR100_resnet_medium.onnx+CIFAR100_resnet_medium_prop_idx_4921_sidx_3617_eps_0.0039.vnnlib,0.0355,0.0215,0.00000,0.00000,3999,4000,10.4679,1.0000,101.7,
+cifar100_2024,CIFAR100_resnet_medium.onnx+CIFAR100_resnet_medium_prop_idx_5242_sidx_1208_eps_0.0039.vnnlib,0.0275,0.0215,0.00000,0.00000,3999,4000,10.9134,0.9995,69.7,
+cifar100_2024,CIFAR100_resnet_medium.onnx+CIFAR100_resnet_medium_prop_idx_2176_sidx_3285_eps_0.0039.vnnlib,0.0228,0.0215,0.00000,0.00000,3996,4000,9.6283,1.0000,90.1,
+cifar100_2024,CIFAR100_resnet_medium.onnx+CIFAR100_resnet_medium_prop_idx_8762_sidx_3374_eps_0.0039.vnnlib,0.0380,0.0215,0.00000,0.00000,3996,4000,9.7387,0.9995,84.2,

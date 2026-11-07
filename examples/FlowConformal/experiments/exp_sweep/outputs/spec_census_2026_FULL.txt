@@ -1,0 +1,9 @@
+tinyimagenet_2024                            200   39800      2 False
+tllverifybench_2023                           32      32      1 False
+traffic_signs_recognition_2023                45    1890      2 False
+vggnet16_2022                                 18      18      2 False
+vit_2023                                     200    1800      2 False
+yolo_2023                                     72     360      1  True
+
+TOTAL parsed: 2925 files, 78732 rows, global max nonzeros/row = 2
+CENSUS2_DONE

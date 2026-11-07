@@ -1,0 +1,7 @@
+benchmark,instance,binding_pair,rho_binding,overpay_ratio,margin_emp_q,margin_boxstyle_q,mean_top5_rho,n_samples,error
+dist_shift_2023,mnist_concat.onnx+index7901_delta0.13.vnnlib,8-0,-1.000,1.00,6.7579,6.7579,-1.000,4000,
+dist_shift_2023,mnist_concat.onnx+index6323_delta0.13.vnnlib,4-6,1.000,2.83,4.2886,3.6294,1.000,4000,
+dist_shift_2023,mnist_concat.onnx+index7027_delta0.13.vnnlib,8-0,0.961,6.85,5.3904,2.3817,0.961,4000,
+dist_shift_2023,mnist_concat.onnx+index7116_delta0.13.vnnlib,6-5,0.995,2.67,26.5977,22.6145,0.995,4000,
+dist_shift_2023,mnist_concat.onnx+index1373_delta0.13.vnnlib,6-5,0.956,3.52,23.3008,20.3590,0.956,4000,
+dist_shift_2023,mnist_concat.onnx+index6957_delta0.13.vnnlib,3-8,0.895,2.84,4.5636,3.4384,0.895,4000,

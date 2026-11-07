@@ -1,0 +1,3 @@
+instance,eps,timeout_s,verdict,wall_s,error,timestamp
+n02086646_Blenheim_spaniel.JPEG+eps1_255,1_255,900,ERROR,555.4,"  File ""/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/attack/attack_interface.py"", line 41, in attack |     attack_ret, best_or_idx, adv_input, adv_output, adv_margins, all_adv_candidates = attack_function( |                                                                                       ^^^^^^^^^^^^^^^^ |   File ""/isis/home/sasakis/v/other/alpha-beta-CROWN/complete_verifier/attack/attack_interface.py"", line 179, in attack_with_general_specs |     ret = pgd_attack_with_gene",2026-08-02T16:33:18.070090+00:00
+0

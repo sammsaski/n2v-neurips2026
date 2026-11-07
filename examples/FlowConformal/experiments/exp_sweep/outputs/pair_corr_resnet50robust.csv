@@ -1,0 +1,7 @@
+benchmark,instance,binding_pair,rho_binding,overpay_ratio,margin_emp_q,margin_boxstyle_q,mean_top5_rho,n_samples,error
+resnet50robust,n03394916_French_horn.JPEG+eps2_255,566-432,0.756,2.72,0.3385,0.2942,0.620,4000,
+resnet50robust,n04254120_soap_dispenser.JPEG+eps2_255,804-512,0.485,2.06,4.0213,3.9987,0.347,4000,
+resnet50robust,n04044716_radio_telescope.JPEG+eps2_255,755-807,0.931,4.71,4.6490,4.5692,0.330,4000,
+resnet50robust,n03930313_picket_fence.JPEG+eps2_255,716-912,0.811,2.91,4.7008,4.6809,0.121,4000,
+resnet50robust,n04037443_racer.JPEG+eps2_255,751-817,0.916,4.64,0.1433,0.1271,0.466,4000,
+resnet50robust,n02793495_barn.JPEG+eps2_255,425-497,0.531,1.73,5.3276,5.3117,0.383,4000,

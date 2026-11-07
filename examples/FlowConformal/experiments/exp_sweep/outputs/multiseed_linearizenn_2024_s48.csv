@@ -1,0 +1,6 @@
+benchmark,config,instance,verdict,ground_truth,outcome,wall_s,budget_s,over_budget,coverage,q,error,timestamp
+linearizenn_2024,control,AllInOne_80_30.onnx+prop_80_30_0.vnnlib,UNKNOWN,UNSAT,still_unknown,95.1,900,False,1.0000,4.5273,,2026-07-27T03:21:54.231925+00:00
+linearizenn_2024,control,AllInOne_80_30.onnx+prop_80_30_4.vnnlib,UNSAT,UNSAT,converted_correct,114.0,900,False,1.0000,10.2432,,2026-07-27T03:23:29.303247+00:00
+linearizenn_2024,control,AllInOne_80_80.onnx+prop_80_80_3.vnnlib,UNSAT,UNSAT,converted_correct,128.5,900,False,0.9995,10.7208,,2026-07-27T03:25:23.321630+00:00
+linearizenn_2024,control,AllInOne_120_120.onnx+prop_120_120.vnnlib,UNSAT,UNSAT,converted_correct,130.9,900,False,0.9990,6.8344,,2026-07-27T03:27:31.835010+00:00
+linearizenn_2024,control,AllInOne_120_120.onnx+prop_120_120_4.vnnlib,UNSAT,UNSAT,converted_correct,107.4,900,False,1.0000,7.2649,,2026-07-27T03:29:42.752718+00:00

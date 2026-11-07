@@ -1,0 +1,11 @@
+benchmark,instance,tau_hat_ks,dkw_band,tail_mass_true,tail_mass_flow,n_true_incov,n_flow,q,coverage,wall_s,error
+acasxu_2023,ACASXU_run2a_1_1_batch_2000.onnx+prop_1.vnnlib,0.3141,0.0215,0.00000,0.00000,3996,4000,5.4554,0.9995,57.1,
+acasxu_2023,ACASXU_run2a_1_2_batch_2000.onnx+prop_1.vnnlib,0.5575,0.0215,0.00000,0.00000,4000,4000,14.0188,0.9985,30.9,
+acasxu_2023,ACASXU_run2a_1_3_batch_2000.onnx+prop_1.vnnlib,0.1953,0.0215,0.00000,0.00000,4000,4000,7.2117,1.0000,30.3,
+acasxu_2023,ACASXU_run2a_1_4_batch_2000.onnx+prop_1.vnnlib,0.7382,0.0215,0.00000,0.00000,3999,4000,8.9641,1.0000,43.0,
+acasxu_2023,ACASXU_run2a_1_5_batch_2000.onnx+prop_1.vnnlib,0.2272,0.0215,0.00000,0.00000,3999,4000,8.4532,0.9995,37.4,
+acasxu_2023,ACASXU_run2a_1_6_batch_2000.onnx+prop_1.vnnlib,0.5917,0.0215,0.00000,0.00000,4000,4000,7.9099,1.0000,69.0,
+acasxu_2023,ACASXU_run2a_1_7_batch_2000.onnx+prop_1.vnnlib,0.3414,0.0215,0.00000,0.00000,3998,4000,4.6281,1.0000,54.3,
+acasxu_2023,ACASXU_run2a_1_8_batch_2000.onnx+prop_1.vnnlib,0.5977,0.0215,0.00000,0.00000,3999,4000,5.2807,1.0000,33.5,
+acasxu_2023,ACASXU_run2a_1_9_batch_2000.onnx+prop_1.vnnlib,0.6362,0.0215,0.00000,0.00000,4000,4000,7.1868,1.0000,49.1,
+acasxu_2023,ACASXU_run2a_2_1_batch_2000.onnx+prop_1.vnnlib,0.2762,0.0215,0.00000,0.00000,4000,4000,5.8996,0.9995,51.9,

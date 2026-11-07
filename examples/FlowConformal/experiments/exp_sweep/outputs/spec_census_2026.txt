@@ -1,0 +1,38 @@
+benchmark                                  files    rows max_nz  conj
+acasxu_2023                                   10      41      2  True
+adaptive_cruise_control_non_linear_2026        0       0      0 False UNPARSED=50
+cctsdb_yolo_2023                              39      39      1 False
+cersyve                                        3       6      1  True
+cgan2026                                      21      42      1 False
+cgan_2023                                     21      42      1 False
+challenging_certified_training_2026           60    4340      2 False
+cifar100_2024                                200   19800      2 False
+collins_aerospace_benchmark                    6     114      2 False
+collins_rul_cnn_2022                          41      82      1 False
+cora_2024                                     60     540      2 False
+dist_shift_2023                               72      72      2 False
+isomorphic_acasxu_2026                         0       0      0 False
+linearizenn_2024                              60     120      1 False
+lsnc_relu                                     80    1200      1  True
+malbeware                                     50    1200      2 False
+metaroom_2023                                100    1900      2 False
+ml4acopf_2024                                 23    1461      1 False
+monotonic_acasxu_2026                          0       0      0 False
+nn4sys                                       105     193      2  True UNPARSED=77
+nn4sys_2023                                 (no instances.csv)
+relusplitter                                  95     855      2 False
+relusplitter_2026                             20     180      2 False
+safenlp_2024                                1080    1080      2 False
+sat_relu                                     100     200      1  True
+smart_turn_multimodal_2026                     0       0      0 False UNPARSED=50
+soundnessbench                                50     600      1  True
+soundnessbench_2026                           60     720      1  True
+test                                           2       5      2  True UNPARSED=2
+tinyimagenet_2024                            200   39800      2 False
+tllverifybench_2023                           32      32      1 False
+traffic_signs_recognition_2023                45    1890      2 False
+vggnet16_2022                                 18      18      2 False
+vit_2023                                     200    1800      2 False
+yolo_2023                                     72     360      1  True
+
+TOTAL parsed: 2925 files, 78732 rows, global max nonzeros/row = 2
